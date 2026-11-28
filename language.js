@@ -5,6 +5,10 @@
   const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
   const translations = {
     index: {
+      ".public-feed-section .kicker":"06 / أحدث المنشورات",
+      "#latestPostsHeading":"أحدث المنشورات",
+      ".latest-post-links a:nth-child(1)":"عرض المقالات",
+      ".latest-post-links a:nth-child(2)":"عرض المشاريع",
       ".eyebrow":"مرحبًا بكم في موقع يوري عيسى",
       ".hero-copy p":"مساحة شخصية للأفكار والإبداع والتكنولوجيا والمشروعات.",
       ".hero-copy .glow-btn":"اكتشف المزيد",
