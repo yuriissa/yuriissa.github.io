@@ -473,9 +473,10 @@ a{color:inherit;text-decoration:none}
   letter-spacing:.3px;
 }
 .socials{display:flex;gap:11px}
-.socials a{
+.socials .social-link{
   width:34px;
   height:34px;
+  padding:0;
   border:1px solid #35414e;
   border-radius:50%;
   display:grid;
@@ -484,8 +485,15 @@ a{color:inherit;text-decoration:none}
   background:#060a0f;
   transition:all .2s ease;
 }
-.socials a svg{width:18px;height:18px;fill:currentColor}
-.socials a:hover{
+.socials .social-link svg{width:18px;height:18px;fill:currentColor}
+.socials button.social-link{appearance:none;-webkit-appearance:none;cursor:pointer;font:inherit}
+.socials .social-chatgpt{color:#e8edf3}
+.socials .social-chatgpt:hover,.socials .social-chatgpt:focus-visible{
+  border-color:#e8edf3;
+  box-shadow:0 0 12px rgba(232,237,243,.28);
+}
+.socials .social-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.socials .social-link:hover{
   transform:translateY(-2px);
 }
 .socials .social-facebook{color:#1877f2}
