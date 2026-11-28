@@ -51,7 +51,7 @@
     link.href = "article.html?id=" + encodeURIComponent(post.id);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", "Read " + (post.title || "published post") + " as data");
+    link.setAttribute("aria-label", "Read " + (post.title || "published post"));
     card.append(link);
     return card;
   }
@@ -114,6 +114,27 @@
       if (host && posts.length) host.replaceChildren(...posts.map(postCard));
       if (posts.length) articles.hidden = false;
     } catch (_) { /* Optional content must not break the main site. */ }
+  }
+
+  async function loadArticlesPage() {
+    const host = document.querySelector("[data-public-articles]");
+    if (!host) return;
+    const isArabic = document.documentElement.lang === "ar";
+    try {
+      const data = await get("/posts");
+      const articles = (data.posts || []).filter(post =>
+        post && typeof post === "object" &&
+        typeof post.id === "string" && /^[A-Za-z0-9-]{16,64}$/.test(post.id) &&
+        post.type === "article"
+      );
+      if (!articles.length) {
+        host.replaceChildren(make("p", "page-note", isArabic ? "لا توجد مقالات منشورة حتى الآن." : "No published articles are available yet."));
+        return;
+      }
+      host.replaceChildren(...articles.map(postCard));
+    } catch (_) {
+      host.replaceChildren(make("p", "page-note", isArabic ? "تعذّر تحميل المقالات حاليًا. يرجى المحاولة لاحقًا." : "Published articles could not be loaded right now. Please try again later."));
+    }
   }
 
   async function loadProjectPage() {
@@ -196,11 +217,12 @@
 
   addStyles();
   loadHomeFeed();
-  const homeLanguageObserver = new MutationObserver(() => loadHomeFeed());
+  const homeLanguageObserver = new MutationObserver(() => { loadHomeFeed(); loadArticlesPage(); });
   homeLanguageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   loadProjects();
   loadArticles();
   loadProjectPage();
+  loadArticlesPage();
   loadGallery();
   loadArticlePage();
 })();
