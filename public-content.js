@@ -152,11 +152,33 @@
 
   async function loadGallery() {
     const section = document.querySelector("#gallery");
-    if (!section) return;
+    const pageHost = document.querySelector("[data-public-gallery]");
+    if (!section && !pageHost) return;
     try {
       const data = await get("/gallery");
-      const images = data.images || [];
-      if (!images.length) return;
+      const images = (data.images || []).filter(item => item && typeof item === "object");
+      if (pageHost) {
+        if (!images.length) {
+          pageHost.replaceChildren(make("p", "page-note", document.documentElement.lang === "ar" ? "لا توجد صور منشورة في المعرض حتى الآن." : "No public gallery images are available yet."));
+        } else {
+          const pageGrid = make("div", "public-gallery-grid");
+          for (const item of images) {
+            const src = safeImage(item.image_url);
+            if (!src) continue;
+            const figure = make("figure", "public-gallery-item");
+            const image = make("img");
+            image.src = src;
+            image.alt = item.alt_text || item.filename || "";
+            image.loading = "lazy";
+            image.decoding = "async";
+            figure.append(image);
+            if (item.alt_text) figure.append(make("figcaption", "", item.alt_text));
+            pageGrid.append(figure);
+          }
+          pageHost.replaceChildren(pageGrid);
+        }
+      }
+      if (!section || !images.length) return;
       let grid = section.querySelector(".public-gallery-grid");
       if (!grid) {
         grid = make("div", "public-gallery-grid");
@@ -176,7 +198,9 @@
         if (item.alt_text) figure.append(make("figcaption", "", item.alt_text));
         grid.append(figure);
       }
-    } catch (_) { /* Keep the existing gallery introduction visible. */ }
+    } catch (_) {
+      if (pageHost) pageHost.replaceChildren(make("p", "page-note", document.documentElement.lang === "ar" ? "تعذّر تحميل المعرض حاليًا. يرجى المحاولة لاحقًا." : "The public gallery could not be loaded right now. Please try again later."));
+    }
   }
 
 
