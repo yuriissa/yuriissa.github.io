@@ -13,7 +13,7 @@
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="https://yuri-issa-admin.yuri-issa37.workers.dev/" aria-label="Yuri Issa private administration">
+  <a class="brand" href="index.html" aria-label="YURI ISSA home">
     <!-- Top-left metallic 3D mini shield with Y and green dot -->
     <svg class="brand-mark" viewBox="0 0 120 138" aria-hidden="true">
       <defs>
@@ -77,8 +77,10 @@
   <h1>Articles &amp; Insights</h1>
   <p>Thoughts, knowledge, useful discoveries and ideas worth sharing.</p>
 </section>
-<section class="page-content">
-  <div class="page-note">The reading collection will grow gradually, with each article presented in its own reading view.</div>
+<section class="page-content" aria-label="Published articles">
+  <div class="cards" data-public-articles aria-live="polite">
+    <p class="page-note">Loading published articles…</p>
+  </div>
 </section>
 
 </main>
@@ -104,5 +106,6 @@
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav').classList.remove('open')));
 </script>
 <script src="language.js"></script>
+<script src="public-content.js" defer></script>
 </body>
 </html>
