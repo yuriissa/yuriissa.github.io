@@ -294,6 +294,23 @@
     <a class="social-link social-wechat" href="#contact" aria-label="WeChat" aria-haspopup="dialog" aria-controls="wechatModal" data-open-wechat>
       <svg viewBox="0 0 24 24"><path d="M9.5 3C4.81 3 1 6.13 1 10c0 2.13 1.18 4.03 3.04 5.28L3.2 18l3.02-1.5c1.02.32 2.12.5 3.28.5h.38a6.1 6.1 0 0 1-.38-2.1c0-3.53 3.42-6.4 7.64-6.4.38 0 .75.02 1.11.07C17.52 5.43 13.9 3 9.5 3zm-3.1 8.1a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1zm6.2 0a1.05 1.05 0 1 1 0-2.1 1.05 1.05 0 0 1 0 2.1zM23 15c0-3.04-3.02-5.5-6.75-5.5S9.5 11.96 9.5 15s3.02 5.5 6.75 5.5c.91 0 1.78-.15 2.57-.43L22 21l-.7-2.1C22.35 17.9 23 16.53 23 15zm-9.1.8a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm4.7 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z"/></svg>
     </a>
+    <button class="social-link social-chatgpt" type="button" aria-label="ChatGPT" aria-haspopup="dialog" aria-controls="chatgptPopover" aria-expanded="false" data-open-chatgpt>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.1c1.65-1.1 3.9-.62 4.95 1.05.55.88.68 1.95.35 2.92 1.9.04 3.45 1.58 3.45 3.5 0 1.1-.5 2.08-1.3 2.72.8 1.74.08 3.8-1.65 4.62-.9.43-1.9.43-2.78.04-.65 1.78-2.6 2.72-4.4 2.1-1.02-.35-1.78-1.13-2.1-2.1-1.75.7-3.78-.05-4.55-1.78-.4-.9-.38-1.9.04-2.77-1.55-1.08-1.95-3.2-.87-4.75.62-.9 1.6-1.4 2.65-1.48C5.4 5.2 6.55 3.4 8.5 3.15c1.08-.14 2.1.25 2.8 1.02"/>
+          <path d="M12 3.1v5.1m4.95-2.05-4.4 2.55m6.9 4.6-4.4-2.55m-1.65 7.8v-5.1m-6.4 2.55 4.4-2.55m-6.9-4.6 4.4 2.55"/>
+        </g>
+      </svg>
+    </button>
+    <div class="value-popover chatgpt-popover" id="chatgptPopover" hidden role="dialog" aria-labelledby="chatgptPopoverTitle" aria-describedby="chatgptPopoverText">
+      <div class="value-popover-accent" aria-hidden="true"></div>
+      <div class="value-popover-copy">
+        <div class="value-popover-kicker">YURI ISSA · A NOTE FROM CHATGPT</div>
+        <h3 id="chatgptPopoverTitle">A thoughtful digital partner</h3>
+        <p id="chatgptPopoverText">Here to explore ideas, solve problems, and help turn possibilities into meaningful progress.</p>
+      </div>
+      <button class="value-popover-close" type="button" aria-label="Close">×</button>
+    </div>
   </div>
 </footer>
 
@@ -449,6 +466,78 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>do
   });
   window.addEventListener('resize', position);
   window.addEventListener('scroll', () => { if (!popover.hidden) close(); }, true);
+})();
+</script>
+
+<script>
+(() => {
+  const trigger = document.querySelector('[data-open-chatgpt]');
+  const popover = document.getElementById('chatgptPopover');
+  if (!trigger || !popover) return;
+  const title = document.getElementById('chatgptPopoverTitle');
+  const description = document.getElementById('chatgptPopoverText');
+  const closeButton = popover.querySelector('.value-popover-close');
+  let opened = false;
+  const copy = {
+    en: {
+      kicker: 'YURI ISSA · A NOTE FROM CHATGPT',
+      title: 'A thoughtful digital partner',
+      description: 'Here to explore ideas, solve problems, and help turn possibilities into meaningful progress.',
+      label: 'Close'
+    },
+    ar: {
+      kicker: 'YURI ISSA · رسالة من ChatGPT',
+      title: 'شريك رقمي للأفكار والتطوير',
+      description: 'هنا لاستكشاف الأفكار، وحل المشكلات، والمساعدة في تحويل الإمكانات إلى خطوات عملية وتقدّم ملموس.',
+      label: 'إغلاق'
+    }
+  };
+  const language = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  const position = () => {
+    if (!opened || popover.hidden) return;
+    const anchor = trigger.getBoundingClientRect();
+    const width = popover.offsetWidth;
+    const height = popover.offsetHeight;
+    const margin = 16;
+    const left = Math.max(margin, Math.min(window.innerWidth - width - margin, anchor.left + anchor.width / 2 - width / 2));
+    let top = anchor.top - height - 14;
+    if (top < margin) top = anchor.bottom + 14;
+    top = Math.max(margin, Math.min(window.innerHeight - height - margin, top));
+    popover.style.left = left + 'px';
+    popover.style.top = top + 'px';
+    popover.style.setProperty('--value-arrow-left', Math.max(22, Math.min(width - 34, anchor.left + anchor.width / 2 - left)) + 'px');
+    popover.classList.toggle('opens-up', top < anchor.top);
+  };
+  const close = (restoreFocus = true) => {
+    if (!opened) return;
+    opened = false;
+    popover.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  };
+  const open = () => {
+    if (opened) { close(); return; }
+    const words = copy[language()];
+    title.textContent = words.title;
+    description.textContent = words.description;
+    popover.querySelector('.value-popover-kicker').textContent = words.kicker;
+    closeButton.setAttribute('aria-label', words.label);
+    popover.hidden = false;
+    opened = true;
+    trigger.setAttribute('aria-expanded', 'true');
+    position();
+    closeButton.focus({ preventScroll: true });
+  };
+  trigger.addEventListener('click', open);
+  closeButton.addEventListener('click', () => close());
+  document.addEventListener('pointerdown', event => {
+    if (opened && !popover.contains(event.target) && !trigger.contains(event.target)) close(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && opened) close();
+  });
+  window.addEventListener('resize', position);
+  window.addEventListener('scroll', () => { if (opened) close(false); }, true);
 })();
 </script>
 
