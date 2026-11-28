@@ -47,13 +47,41 @@
     }
     const meta = make("p", "public-content-meta", dateLabel(post.published_at));
     card.append(meta);
-    const link = make("a", "view-all", "READ MORE");
+    const link = make("a", "view-all", document.documentElement.lang === "ar" ? "اقرأ المزيد" : "READ MORE");
     link.href = "article.html?id=" + encodeURIComponent(post.id);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.setAttribute("aria-label", "Read " + (post.title || "published post") + " as data");
     card.append(link);
     return card;
+  }
+
+  let homeFeedRequest = 0;
+  async function loadHomeFeed() {
+    const host = document.querySelector('[data-public-feed="all"]');
+    if (!host) return;
+    const request = ++homeFeedRequest;
+    const isArabic = document.documentElement.lang === "ar";
+    try {
+      const data = await get("/posts");
+      if (request !== homeFeedRequest) return;
+      const posts = (data.posts || []).filter(post =>
+        post && typeof post === "object" &&
+        typeof post.id === "string" && /^[A-Za-z0-9-]{16,64}$/.test(post.id) &&
+        (post.type === "article" || post.type === "project")
+      );
+      const limit = Math.max(1, Math.min(12, Number(host.dataset.limit) || 6));
+      if (!posts.length) {
+        host.replaceChildren(make("p", "page-note", isArabic ? "لا توجد منشورات منشورة حتى الآن." : "No published posts are available yet."));
+        return;
+      }
+      const grid = make("div", "cards public-post-grid");
+      posts.slice(0, limit).forEach(post => grid.append(postCard(post)));
+      host.replaceChildren(grid);
+    } catch (_) {
+      if (request !== homeFeedRequest) return;
+      host.replaceChildren(make("p", "page-note", isArabic ? "تعذّر تحميل المحتوى حاليًا. يرجى المحاولة لاحقًا." : "Published content could not be loaded right now. Please try again later."));
+    }
   }
 
   async function loadProjects() {
@@ -167,6 +195,9 @@
   }
 
   addStyles();
+  loadHomeFeed();
+  const homeLanguageObserver = new MutationObserver(() => loadHomeFeed());
+  homeLanguageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   loadProjects();
   loadArticles();
   loadProjectPage();
