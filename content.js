@@ -8,7 +8,7 @@ window.SITE_CONTENT = {
   brandLast: "ISSA",
   description: "Yuri Issa — personal space for ideas, creativity, technology and projects.",
   navigation: ["Home", "Projects", "Archive", "Gallery", "Contact"],
-  navigationTargets: ["#home", "projects-hub.html", "#archive", "#gallery", "#contact"],
+  navigationTargets: ["#home", "projects-hub.html#project-categories", "https://yuriissa.github.io/archive.html#archive-content", "https://yuriissa.github.io/gallery.html#gallery-content", "#contact"],
   hero: {
     eyebrow: "WELCOME TO YURI ISSA WEBSITE",
     greeting: "HELLO, I'M",

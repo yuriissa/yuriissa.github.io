@@ -55,6 +55,7 @@ for (const file of pages) {
 }
 
 const siteContent = read("content.js");
+assert.match(siteContent, /navigationTargets: \["#home", "projects-hub\.html#project-categories", "https:\/\/yuriissa\.github\.io\/archive\.html#archive-content", "https:\/\/yuriissa\.github\.io\/gallery\.html#gallery-content", "#contact"\]/, "central content must preserve full Archive and Gallery page destinations");
 assert.doesNotMatch(siteContent, /A personal world of ideas \.\.\.|Imagination Without Limits\./);
 assert.match(siteContent, /description: "A personal world of ideas<br>Imagination Without Limits",/);
 assert.match(contents["index.html"], /<p>A personal world of ideas<br>Imagination Without Limits<\/p>/);
