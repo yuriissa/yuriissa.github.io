@@ -33,12 +33,20 @@ assert.ok(read("style.css").includes(".content-section .kicker::before"));
 assert.match(contents["index.html"], /<a href="projects-hub\.html">[\s\S]*?<span class="nav-label">Projects<\/span>/);
 
 for (const file of pages) {
-  const nav = contents[file].match(/<nav class="nav"[^>]*>[\\s\\S]*?<\\/nav>/)?.[0] ?? "";
-  assert.match(nav, /href="\\/#home"[\\s\\S]*?<span class="nav-label">Home<\\/span>/, file + " Home must open the homepage");
-  assert.match(nav, /href="\\/projects-hub\\.html"[\\s\\S]*?<span class="nav-label">Projects<\\/span>/, file + " Projects must open the category hub");
-  assert.match(nav, /href="\\/archive\\.html"[\\s\\S]*?<span class="nav-label">Archive<\\/span>/, file + " Archive must open its page");
-  assert.match(nav, /href="\\/gallery\\.html"[\\s\\S]*?<span class="nav-label">Gallery<\\/span>/, file + " Gallery must open its page");
-  assert.match(nav, /href="\\/#contact"[\\s\\S]*?<span class="nav-label">Contact<\\/span>/, file + " Contact must scroll to the homepage contact section");
+  const page = contents[file];
+  const navStart = page.indexOf('<nav class="nav"');
+  const navEnd = page.indexOf('</nav>', navStart);
+  const nav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd + 6) : "";
+  for (const [href, label] of [
+    ['href="/#home"', "Home"],
+    ['href="/projects-hub.html"', "Projects"],
+    ['href="/archive.html"', "Archive"],
+    ['href="/gallery.html"', "Gallery"],
+    ['href="/#contact"', "Contact"]
+  ]) {
+    assert.ok(nav.includes(href), file + " " + label + " must use the expected destination");
+    assert.ok(nav.includes('class="nav-label">' + label + '</span>'), file + " must include " + label);
+  }
 }
 
 const siteContent = read("content.js");
