@@ -1,7 +1,7 @@
 /* Yuri Issa bilingual text layer — preserves the original layout. */
 (function(){
   const path = location.pathname.split("/").pop() || "index.html";
-  const page = path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : "index";
+  const page = path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
   const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
   const translations = {
     index: {
@@ -44,9 +44,11 @@
       "#archive .kicker":"03 / الأرشيف",
       "#archive h2":"أرشيفي البصري",
       "#archive > p":"مجموعة من الصور والذكريات واللحظات البصرية التي تستحق الاحتفاظ بها.",
+      "#archive .view-all":"عرض الأرشيف كاملًا",
       "#gallery .kicker":"04 / المعرض",
       "#gallery h2":"المعرض",
-      "#gallery > p":"مجموعة مستقبلية من الصور والتصميمات والذكريات البصرية.",
+      "#gallery > p":"مجموعة من الصور واللحظات البصرية المختارة.",
+      "#gallery .view-all":"عرض المعرض كاملًا",
       "#contact .kicker":"05 / التواصل",
       "#contact h2":"لنتواصل",
       "#contact > p":"كل فكرة تبدأ من مكان ما. شكرًا لزيارتك موقع يوري عيسى.",
@@ -75,6 +77,18 @@
       ".page-intro h1":"مقالات وأفكار",
       ".page-intro p":"أفكار ومعارف واكتشافات مفيدة وموضوعات تستحق المشاركة.",
       ".page-note":"ستتوسع مجموعة القراءة تدريجيًا، مع عرض كل مقال في صفحة قراءة مستقلة."
+    },
+    archive: {
+      ".page-intro .kicker":"03 / الأرشيف",
+      ".page-intro h1":"أرشيفي البصري",
+      ".page-intro p":"مجموعة من الصور والذكريات واللحظات البصرية التي تستحق الاحتفاظ بها.",
+      ".page-content h2":"الأرشيف العام"
+    },
+    gallery: {
+      ".page-intro .kicker":"04 / المعرض",
+      ".page-intro h1":"معرض الصور",
+      ".page-intro p":"مساحة لعرض الصور المختارة والأعمال المرئية المنشورة.",
+      ".page-content h2":"المعرض العام"
     }
   };
   const map = translations[page] || {};
