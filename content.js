@@ -8,12 +8,12 @@ window.SITE_CONTENT = {
   brandLast: "ISSA",
   description: "Yuri Issa — personal space for ideas, creativity, technology and projects.",
   navigation: ["Home", "Projects", "Archive", "Gallery", "Contact"],
-  navigationTargets: ["#home", "projects.html", "#archive", "#gallery", "#contact"],
+  navigationTargets: ["#home", "#projects", "#archive", "#gallery", "#contact"],
   hero: {
     eyebrow: "WELCOME TO YURI ISSA WEBSITE",
     greeting: "HELLO, I'M",
     name: "ALI ISSA",
-    description: "A personal world of ideas ...<br>Imagination Without Limits.",
+    description: "A personal world of ideas<br>Imagination Without Limits",
     button: "DISCOVER MORE"
   },
   explore: { title: "EXPLORE MY WORLD", viewAll: "VIEW ALL" },
