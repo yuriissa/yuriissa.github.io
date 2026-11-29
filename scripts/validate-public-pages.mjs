@@ -2,18 +2,35 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
-const pages = ["index.html", "articles.html", "projects.html", "designs.html", "archive.html", "gallery.html"];
+const pages = ["index.html", "projects-hub.html", "articles.html", "projects.html", "designs.html", "archive.html", "gallery.html"];
 const contents = Object.fromEntries(pages.map((file) => [file, read(file)]));
 
 assert.match(contents["archive.html"], /data-public-archive/);
 assert.doesNotMatch(contents["archive.html"], /data-public-gallery|data-public-designs/);
 assert.match(contents["gallery.html"], /data-public-gallery/);
+
+assert.match(contents["projects-hub.html"], /<h1>Projects &amp; creations<\/h1>/);
+assert.match(contents["projects-hub.html"], /Personal Projects[\s\S]*My Designs[\s\S]*Articles &amp; Insights/);
+assert.match(contents["projects-hub.html"], /href="projects\.html">VIEW PROJECTS/);
+assert.match(contents["projects-hub.html"], /href="designs\.html">VIEW DESIGNS/);
+assert.match(contents["projects-hub.html"], /href="articles\.html">VIEW ARTICLES/);
+assert.match(contents["projects-hub.html"], /class="page-home-link" href="index\.html#home">HOME/);
+assert.match(contents["projects-hub.html"], /<a class="active" href="projects-hub\.html">[\s\S]*<span class="nav-label">Projects<\/span>/);
+for (const file of ["projects.html","designs.html","articles.html"]) {
+  assert.match(contents[file], /class="page-home-link" href="index\.html#home">HOME/);
+  assert.match(contents[file], /href="projects-hub\.html"/);
+}
+
 assert.doesNotMatch(contents["gallery.html"], /data-public-archive|data-public-designs/);
 assert.match(contents["designs.html"], /data-public-designs/);
 assert.doesNotMatch(contents["designs.html"], /data-public-gallery/);
 assert.doesNotMatch(contents["index.html"], /data-public-feed="all"|id="latest-posts"|LATEST POSTS|Latest posts/);
 assert.match(contents["index.html"], /id="projects"/);
-assert.match(contents["index.html"], /<a href="#projects">[\s\S]*?<span class="nav-label">Projects<\/span>/);
+assert.ok(contents["index.html"].includes('<div class="kicker">ABOUT</div>'));
+assert.ok(contents["index.html"].includes('<div class="kicker">PROJECTS</div>'));
+assert.ok(contents["index.html"].includes('<div class="kicker">CONTACT</div>'));
+assert.ok(read("style.css").includes(".content-section .kicker::before"));
+assert.match(contents["index.html"], /<a href="projects-hub\.html">[\s\S]*?<span class="nav-label">Projects<\/span>/);
 const siteContent = read("content.js");
 assert.doesNotMatch(siteContent, /A personal world of ideas \.\.\.|Imagination Without Limits\./);
 assert.match(siteContent, /description: "A personal world of ideas<br>Imagination Without Limits",/);

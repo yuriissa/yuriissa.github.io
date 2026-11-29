@@ -1,7 +1,7 @@
 /* Yuri Issa bilingual text layer — preserves the original layout. */
 (function(){
   const path = location.pathname.split("/").pop() || "index.html";
-  const page = path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
+  const page = path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
   const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
   const translations = {
     index: {
@@ -26,10 +26,10 @@
       ".values .value:nth-child(2) > span:last-child":{html:"الابتكار<br>والإبداع"},
       ".values .value:nth-child(3) > span:last-child":{html:"التكنولوجيا<br>والتقدم"},
       ".values .value:nth-child(4) > span:last-child":{html:"المعرفة<br>والمشاركة"},
-      "#about .kicker":"01 / نبذة عني",
+      "#about .kicker":"نبذة عني",
       "#about h2":"لمحة عني",
       "#about > p":"الفضول هو ما يقود الطريق. هذه مساحتي الشخصية لأعرّف بنفسي، وأجمع ما أبدعه، وأشارك الأفكار والتجارب التي ترسم رحلتي.",
-      "#projects .kicker":"02 / المشاريع",
+      "#projects .kicker":"المشاريع",
       "#projects h2":"المشاريع والإبداعات",
       "#projects > p":"مجموعة من المشاريع والأعمال الإبداعية.",
       "#projects .info-card:nth-child(1) h3":"مشاريعي الشخصية",
@@ -49,7 +49,7 @@
       "#gallery h2":"المعرض",
       "#gallery > p":"مجموعة من الصور واللحظات البصرية المختارة.",
       "#gallery .view-all":"عرض المعرض كاملًا",
-      "#contact .kicker":"05 / التواصل",
+      "#contact .kicker":"التواصل",
       "#contact h2":"لنتواصل",
       "#contact > p":"كل فكرة تبدأ من مكان ما. شكرًا لزيارتك موقع يوري عيسى.",
       ".contact-links .contact-link:nth-child(1)":"فيسبوك",
@@ -57,8 +57,24 @@
       ".contact-links .contact-link:nth-child(3)":"تيليغرام",
       ".contact-links .contact-link:nth-child(4)":"وي تشات"
     },
+    projectsHub: {
+      ".page-intro .kicker":"02 / المشاريع",
+      ".page-intro h1":"المشاريع والإبداعات",
+      ".page-intro p":"استكشف مشاريعي الشخصية وتصميماتي ومقالاتي.",
+      ".page-intro .page-home-link":"العودة إلى الرئيسية",
+      ".project-category-grid .info-card:nth-child(1) h3":"مشاريعي الشخصية",
+      ".project-category-grid .info-card:nth-child(1) p":"مجموعة من المشاريع الشخصية والأعمال الإبداعية.",
+      ".project-category-grid .info-card:nth-child(1) a":"عرض المشاريع",
+      ".project-category-grid .info-card:nth-child(2) h3":"تصميماتي",
+      ".project-category-grid .info-card:nth-child(2) p":"إبداعات بصرية وتصميمات وأفكار فنية.",
+      ".project-category-grid .info-card:nth-child(2) a":"عرض التصميمات",
+      ".project-category-grid .info-card:nth-child(3) h3":"مقالات وأفكار",
+      ".project-category-grid .info-card:nth-child(3) p":"أفكار ومعارف وموضوعات تستحق المشاركة.",
+      ".project-category-grid .info-card:nth-child(3) a":"عرض المقالات"
+    },
     projects: {
       ".page-intro .kicker":"02 / المشاريع",
+      ".page-intro .page-home-link":"العودة إلى الرئيسية",
       ".page-intro h1":"مشاريعي الشخصية",
       ".page-intro p":"مجموعة من المشاريع الرقمية والأدوات العملية والتجارب الإبداعية.",
       ".page-content .info-card h3":"WorkTime",
@@ -68,12 +84,14 @@
     },
     designs: {
       ".page-intro .kicker":"03 / التصميمات",
+      ".page-intro .page-home-link":"العودة إلى الرئيسية",
       ".page-intro h1":"تصميماتي",
       ".page-intro p":"إبداعات بصرية وتصميمات وشعارات وواجهات وأفكار فنية.",
       ".page-note":"يجري إعداد هذا القسم. ستظهر هنا التصميمات والأعمال المرئية عند إضافتها."
     },
     articles: {
       ".page-intro .kicker":"04 / المقالات",
+      ".page-intro .page-home-link":"العودة إلى الرئيسية",
       ".page-intro h1":"مقالات وأفكار",
       ".page-intro p":"أفكار ومعارف واكتشافات مفيدة وموضوعات تستحق المشاركة.",
       ".page-note":"ستتوسع مجموعة القراءة تدريجيًا، مع عرض كل مقال في صفحة قراءة مستقلة."
