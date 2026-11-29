@@ -88,3 +88,8 @@ console.log("Public page structure, navigation, translations, and collection bin
 assert.ok(contents["projects.html"].includes('data-public-projects'), "Personal Projects page must expose its dedicated content host");
 assert.ok(contents["projects-hub.html"].includes('id="project-categories"'), "Projects hub must preserve the three category cards");
 assert.ok(!contents["projects-hub.html"].includes('data-public-projects'), "Projects hub must not be a published-projects content host");
+
+// Homepage Archive and Gallery links must use explicit full URLs and a capturing navigation fallback.
+assert.match(contents["index.html"], /href="https:\/\/yuriissa\.github\.io\/archive\.html#archive-content" data-force-page-navigation/);
+assert.match(contents["index.html"], /href="https:\/\/yuriissa\.github\.io\/gallery\.html#gallery-content" data-force-page-navigation/);
+assert.match(contents["index.html"], /addEventListener\('click',[\s\S]*?data-force-page-navigation[\s\S]*?window\.location\.assign\(link\.href\)/);
