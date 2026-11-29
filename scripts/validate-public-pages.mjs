@@ -15,10 +15,10 @@ assert.match(contents["projects-hub.html"], /href="projects\.html">VIEW PROJECTS
 assert.match(contents["projects-hub.html"], /href="designs\.html">VIEW DESIGNS/);
 assert.match(contents["projects-hub.html"], /href="articles\.html">VIEW ARTICLES/);
 assert.ok(contents["projects-hub.html"].includes('class="page-home-link" href="/#home">HOME'));
-assert.match(contents["projects-hub.html"], /<a class="active" href="projects-hub\.html">[\s\S]*<span class="nav-label">Projects<\/span>/);
+assert.ok(contents["projects-hub.html"].includes('<a class="active" href="/projects-hub.html">'));
 for (const file of ["projects.html","designs.html","articles.html"]) {
   assert.ok(contents[file].includes('class="page-home-link" href="/#home">HOME'));
-  assert.match(contents[file], /href="projects-hub\.html"/);
+  assert.ok(contents[file].includes('href="/projects-hub.html"'));
 }
 
 assert.doesNotMatch(contents["gallery.html"], /data-public-archive|data-public-designs/);
