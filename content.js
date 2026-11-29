@@ -8,7 +8,7 @@ window.SITE_CONTENT = {
   brandLast: "ISSA",
   description: "Yuri Issa — personal space for ideas, creativity, technology and projects.",
   navigation: ["Home", "Projects", "Archive", "Gallery", "Contact"],
-  navigationTargets: ["#home", "#projects", "#archive", "#gallery", "#contact"],
+  navigationTargets: ["#home", "projects-hub.html", "#archive", "#gallery", "#contact"],
   hero: {
     eyebrow: "WELCOME TO YURI ISSA WEBSITE",
     greeting: "HELLO, I'M",
@@ -30,12 +30,12 @@ window.SITE_CONTENT = {
     "Knowledge<br>&amp; Sharing"
   ],
   about: {
-    kicker: "01 / ABOUT",
+    kicker: "ABOUT",
     title: "A little about me",
     description: "Curiosity leads the way. This is my personal space to introduce myself, collect what I create, and share the ideas and experiences that shape my journey."
   },
   projects: {
-    kicker: "02 / PROJECTS",
+    kicker: "PROJECTS",
     title: "Projects & creations",
     cards: [
       {
@@ -69,7 +69,7 @@ window.SITE_CONTENT = {
     description: "A future collection of images, designs and visual memories."
   },
   contact: {
-    kicker: "05 / CONTACT",
+    kicker: "CONTACT",
     title: "Let’s connect",
     description: "Every idea starts somewhere. Thanks for visiting Yuri Issa.",
     button: "FIND ME ON GITHUB ↗",
