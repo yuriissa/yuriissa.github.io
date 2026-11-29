@@ -36,11 +36,17 @@ for (const file of pages) {
   const navStart = page.indexOf('<nav class="nav"');
   const navEnd = page.indexOf('</nav>', navStart);
   const nav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd + 6) : "";
+  const archiveHref = file === "index.html"
+    ? 'href="https://yuriissa.github.io/archive.html#archive-content"'
+    : 'href="/archive.html#archive-content"';
+  const galleryHref = file === "index.html"
+    ? 'href="https://yuriissa.github.io/gallery.html#gallery-content"'
+    : 'href="/gallery.html#gallery-content"';
   for (const [href, label] of [
     ['href="/#home"', "Home"],
     ['href="/projects-hub.html#project-categories"', "Projects"],
-    ['href="/archive.html#archive-content"', "Archive"],
-    ['href="/gallery.html#gallery-content"', "Gallery"],
+    [archiveHref, "Archive"],
+    [galleryHref, "Gallery"],
     ['href="/#contact"', "Contact"]
   ]) {
     assert.ok(nav.includes(href), file + " " + label + " must use the expected destination");
@@ -60,8 +66,14 @@ assert.doesNotMatch(contents["index.html"], /id="archive"|id="gallery"/);
 
 for (const file of pages) {
   assert.match(contents[file], /name="yuriissa-api-base"/, file + " must keep the public API base");
-  assert.ok(contents[file].includes('href="/archive.html#archive-content"'), file + " must link directly to the Archive images");
-  assert.ok(contents[file].includes('href="/gallery.html#gallery-content"'), file + " must link directly to the Gallery images");
+  const expectedArchiveLink = file === "index.html"
+    ? 'href="https://yuriissa.github.io/archive.html#archive-content"'
+    : 'href="/archive.html#archive-content"';
+  const expectedGalleryLink = file === "index.html"
+    ? 'href="https://yuriissa.github.io/gallery.html#gallery-content"'
+    : 'href="/gallery.html#gallery-content"';
+  assert.ok(contents[file].includes(expectedArchiveLink), file + " must link directly to the Archive images");
+  assert.ok(contents[file].includes(expectedGalleryLink), file + " must link directly to the Gallery images");
   for (const [, target] of contents[file].matchAll(/href="([^"#?]+\.html)(?:[?#][^"]*)?"/g)) {
     assert.ok(existsSync(new URL("../" + target, import.meta.url)), file + " links to missing page " + target);
   }
