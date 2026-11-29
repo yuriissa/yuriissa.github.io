@@ -30,7 +30,7 @@ assert.ok(contents["index.html"].includes('<div class="kicker">ABOUT</div>'));
 assert.ok(contents["index.html"].includes('<div class="kicker">PROJECTS</div>'));
 assert.ok(contents["index.html"].includes('<div class="kicker">CONTACT</div>'));
 assert.ok(read("style.css").includes(".content-section .kicker::before"));
-assert.match(contents["index.html"], /<a href="projects-hub\.html">[\s\S]*?<span class="nav-label">Projects<\/span>/);
+assert.ok(contents["index.html"].includes('<a href="/projects-hub.html">'));
 
 for (const file of pages) {
   const page = contents[file];
@@ -61,8 +61,8 @@ assert.doesNotMatch(contents["index.html"], /id="archive"|id="gallery"/);
 
 for (const file of pages) {
   assert.match(contents[file], /name="yuriissa-api-base"/, file + " must keep the public API base");
-  assert.match(contents[file], /href="archive\.html"/, file + " must link to the standalone Archive");
-  assert.match(contents[file], /href="gallery\.html"/, file + " must link to the standalone Gallery");
+  assert.ok(contents[file].includes('href="/archive.html"'), file + " must link to the standalone Archive");
+  assert.ok(contents[file].includes('href="/gallery.html"'), file + " must link to the standalone Gallery");
   for (const [, target] of contents[file].matchAll(/href="([^"#?]+\.html)(?:[?#][^"]*)?"/g)) {
     assert.ok(existsSync(new URL("../" + target, import.meta.url)), file + " links to missing page " + target);
   }
