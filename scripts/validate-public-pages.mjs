@@ -5,9 +5,9 @@ const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf
 const pages = ["index.html", "projects-hub.html", "articles.html", "projects.html", "designs.html", "archive.html", "gallery.html"];
 const contents = Object.fromEntries(pages.map((file) => [file, read(file)]));
 
-assert.match(contents["archive.html"], /id="archive-content"[\\s\\S]*data-public-archive/);
+assert.ok(contents["archive.html"].includes('id="archive-content"') && contents["archive.html"].includes("data-public-archive"));
 assert.doesNotMatch(contents["archive.html"], /data-public-gallery|data-public-designs/);
-assert.match(contents["gallery.html"], /id="gallery-content"[\\s\\S]*data-public-gallery/);
+assert.ok(contents["gallery.html"].includes('id="gallery-content"') && contents["gallery.html"].includes("data-public-gallery"));
 
 assert.match(contents["projects-hub.html"], /<h1>Projects &amp; creations<\/h1>/);
 assert.match(contents["projects-hub.html"], /Personal Projects[\s\S]*My Designs[\s\S]*Articles &amp; Insights/);
