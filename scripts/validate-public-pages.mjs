@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+const pages = ["index.html", "articles.html", "projects.html", "designs.html", "archive.html", "gallery.html"];
+const contents = Object.fromEntries(pages.map((file) => [file, read(file)]));
+
+assert.match(contents["archive.html"], /data-public-archive/);
+assert.doesNotMatch(contents["archive.html"], /data-public-gallery|data-public-designs/);
+assert.match(contents["gallery.html"], /data-public-gallery/);
+assert.doesNotMatch(contents["gallery.html"], /data-public-archive|data-public-designs/);
+assert.match(contents["designs.html"], /data-public-designs/);
+assert.doesNotMatch(contents["designs.html"], /data-public-gallery/);
+assert.match(contents["index.html"], /data-public-archive/);
+assert.match(contents["index.html"], /data-public-gallery/);
+
+for (const file of pages) {
+  assert.match(contents[file], /name="yuriissa-api-base"/, file + " must keep the public API base");
+  assert.match(contents[file], /href="archive\.html"/, file + " must link to the standalone Archive");
+  assert.match(contents[file], /href="gallery\.html"/, file + " must link to the standalone Gallery");
+  for (const [, target] of contents[file].matchAll(/href="([^"#?]+\.html)(?:[?#][^"]*)?"/g)) {
+    assert.ok(existsSync(new URL("../" + target, import.meta.url)), file + " links to missing page " + target);
+  }
+}
+
+const language = read("language.js");
+assert.match(language, /path === "archive\.html"/);
+assert.match(language, /path === "gallery\.html"/);
+assert.match(language, /archive: \{/);
+assert.match(language, /gallery: \{/);
+
+const publicContent = read("public-content.js");
+assert.match(publicContent, /async function loadArchive\(/);
+assert.match(publicContent, /async function loadGallery\(/);
+assert.match(publicContent, /get\("\/archive"\)/);
+assert.match(publicContent, /get\("\/gallery"\)/);
+
+console.log("Public page structure, navigation, translations, and collection bindings are valid.");
