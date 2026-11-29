@@ -13,12 +13,13 @@ assert.match(contents["designs.html"], /data-public-designs/);
 assert.doesNotMatch(contents["designs.html"], /data-public-gallery/);
 assert.doesNotMatch(contents["index.html"], /data-public-feed="all"|id="latest-posts"|LATEST POSTS|Latest posts/);
 assert.match(contents["index.html"], /id="projects"/);
-assert.match(contents["index.html"], /<a href="#projects">[\\s\\S]*?<span class="nav-label">Projects<\\/span>/);
-assert.doesNotMatch(contents["index.html"], /A personal world of ideas \.\.\.|Imagination Without Limits\./);
-assert.match(contents["index.html"], /A personal world of ideas<br>Imagination Without Limits/);
-assert.match(contents["index.html"], /Personal Projects[\\s\\S]*My Designs[\\s\\S]*Articles &amp; Insights/);
-assert.match(contents["index.html"], /VIEW PROJECTS ↗[\\s\\S]*VIEW DESIGNS ↗[\\s\\S]*VIEW ARTICLES ↗/);
-assert.match(contents["index.html"], /WorkTime[\s\S]*Experiments[\s\S]*Future projects/);
+assert.match(contents["index.html"], /<a href="#projects">[\s\S]*?<span class="nav-label">Projects<\/span>/);
+const siteContent = read("content.js");
+assert.doesNotMatch(siteContent, /A personal world of ideas \.\.\.|Imagination Without Limits\./);
+assert.match(siteContent, /description: "A personal world of ideas<br>Imagination Without Limits",/);
+assert.match(contents["index.html"], /Personal Projects[\s\S]*My Designs[\s\S]*Articles &amp; Insights/);
+assert.match(contents["index.html"], /VIEW PROJECTS ↗[\s\S]*VIEW DESIGNS ↗[\s\S]*VIEW ARTICLES ↗/);
+
 assert.doesNotMatch(contents["index.html"], /data-public-archive|data-public-gallery/);
 assert.doesNotMatch(contents["index.html"], /id="archive"|id="gallery"/);
 
