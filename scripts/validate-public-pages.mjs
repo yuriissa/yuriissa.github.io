@@ -5,9 +5,9 @@ const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf
 const pages = ["index.html", "projects-hub.html", "articles.html", "projects.html", "designs.html", "archive.html", "gallery.html"];
 const contents = Object.fromEntries(pages.map((file) => [file, read(file)]));
 
-assert.match(contents["archive.html"], /data-public-archive/);
+assert.match(contents["archive.html"], /id="archive-content"[\\s\\S]*data-public-archive/);
 assert.doesNotMatch(contents["archive.html"], /data-public-gallery|data-public-designs/);
-assert.match(contents["gallery.html"], /data-public-gallery/);
+assert.match(contents["gallery.html"], /id="gallery-content"[\\s\\S]*data-public-gallery/);
 
 assert.match(contents["projects-hub.html"], /<h1>Projects &amp; creations<\/h1>/);
 assert.match(contents["projects-hub.html"], /Personal Projects[\s\S]*My Designs[\s\S]*Articles &amp; Insights/);
@@ -15,7 +15,7 @@ assert.match(contents["projects-hub.html"], /href="projects\.html">VIEW PROJECTS
 assert.match(contents["projects-hub.html"], /href="designs\.html">VIEW DESIGNS/);
 assert.match(contents["projects-hub.html"], /href="articles\.html">VIEW ARTICLES/);
 assert.ok(contents["projects-hub.html"].includes('class="page-home-link" href="/#home">HOME'));
-assert.ok(contents["projects-hub.html"].includes('<a class="active" href="/projects-hub.html">'));
+assert.ok(contents["projects-hub.html"].includes('id="project-categories"'));
 for (const file of ["projects.html","designs.html","articles.html"]) {
   assert.ok(contents[file].includes('class="page-home-link" href="/#home">HOME'));
   assert.ok(contents[file].includes('href="/projects-hub.html"'));
@@ -39,9 +39,9 @@ for (const file of pages) {
   const nav = navStart >= 0 && navEnd >= 0 ? page.slice(navStart, navEnd + 6) : "";
   for (const [href, label] of [
     ['href="/#home"', "Home"],
-    ['href="/projects-hub.html"', "Projects"],
-    ['href="/archive.html"', "Archive"],
-    ['href="/gallery.html"', "Gallery"],
+    ['href="/projects-hub.html#project-categories"', "Projects"],
+    ['href="/archive.html#archive-content"', "Archive"],
+    ['href="/gallery.html#gallery-content"', "Gallery"],
     ['href="/#contact"', "Contact"]
   ]) {
     assert.ok(nav.includes(href), file + " " + label + " must use the expected destination");
