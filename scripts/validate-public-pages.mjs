@@ -60,8 +60,8 @@ assert.doesNotMatch(contents["index.html"], /id="archive"|id="gallery"/);
 
 for (const file of pages) {
   assert.match(contents[file], /name="yuriissa-api-base"/, file + " must keep the public API base");
-  assert.ok(contents[file].includes('href="/archive.html"'), file + " must link to the standalone Archive");
-  assert.ok(contents[file].includes('href="/gallery.html"'), file + " must link to the standalone Gallery");
+  assert.ok(contents[file].includes('href="/archive.html#archive-content"'), file + " must link directly to the Archive images");
+  assert.ok(contents[file].includes('href="/gallery.html#gallery-content"'), file + " must link directly to the Gallery images");
   for (const [, target] of contents[file].matchAll(/href="([^"#?]+\.html)(?:[?#][^"]*)?"/g)) {
     assert.ok(existsSync(new URL("../" + target, import.meta.url)), file + " links to missing page " + target);
   }
