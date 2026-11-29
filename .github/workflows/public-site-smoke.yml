@@ -51,7 +51,8 @@ jobs:
           }
 
           check_page "/" 'id="projects"'
-          check_page "/projects-hub.html" "Project categories"\n          check_page "/articles.html" "data-public-articles"
+          check_page "/projects-hub.html" "Project categories"
+          check_page "/articles.html" "data-public-articles"
           check_page "/projects.html" 'class="page-content"'
           check_page "/designs.html" "data-public-designs"
           check_page "/designs.html" "data-public-designs"
