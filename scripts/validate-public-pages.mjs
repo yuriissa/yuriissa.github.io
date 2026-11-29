@@ -17,6 +17,7 @@ assert.match(contents["index.html"], /<a href="#projects">[\s\S]*?<span class="n
 const siteContent = read("content.js");
 assert.doesNotMatch(siteContent, /A personal world of ideas \.\.\.|Imagination Without Limits\./);
 assert.match(siteContent, /description: "A personal world of ideas<br>Imagination Without Limits",/);
+assert.match(contents["index.html"], /<p>A personal world of ideas<br>Imagination Without Limits<\/p>/);
 assert.match(contents["index.html"], /Personal Projects[\s\S]*My Designs[\s\S]*Articles &amp; Insights/);
 assert.match(contents["index.html"], /VIEW PROJECTS ↗[\s\S]*VIEW DESIGNS ↗[\s\S]*VIEW ARTICLES ↗/);
 
