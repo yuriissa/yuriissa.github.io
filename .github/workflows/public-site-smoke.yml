@@ -50,7 +50,7 @@ jobs:
             exit 1
           }
 
-          check_page "/" "data-public-feed=\"all\""
+          check_page "/" 'id="projects"'
           check_page "/articles.html" "data-public-articles"
           check_page "/projects.html" 'class="page-content"'
           check_page "/designs.html" "data-public-designs"
