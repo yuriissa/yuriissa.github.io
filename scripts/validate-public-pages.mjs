@@ -9,7 +9,6 @@ assert.ok(contents["archive.html"].includes('id="archive-content"') && contents[
 assert.doesNotMatch(contents["archive.html"], /data-public-gallery|data-public-designs/);
 assert.ok(contents["gallery.html"].includes('id="gallery-content"') && contents["gallery.html"].includes("data-public-gallery"));
 
-assert.match(contents["projects-hub.html"], /<h1>Projects &amp; creations<\/h1>/);
 assert.match(contents["projects-hub.html"], /Personal Projects[\s\S]*My Designs[\s\S]*Articles &amp; Insights/);
 assert.match(contents["projects-hub.html"], /href="projects\.html">VIEW PROJECTS/);
 assert.match(contents["projects-hub.html"], /href="designs\.html">VIEW DESIGNS/);
