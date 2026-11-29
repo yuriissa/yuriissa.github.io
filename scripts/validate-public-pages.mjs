@@ -11,8 +11,9 @@ assert.match(contents["gallery.html"], /data-public-gallery/);
 assert.doesNotMatch(contents["gallery.html"], /data-public-archive|data-public-designs/);
 assert.match(contents["designs.html"], /data-public-designs/);
 assert.doesNotMatch(contents["designs.html"], /data-public-gallery/);
-assert.match(contents["index.html"], /data-public-archive/);
-assert.match(contents["index.html"], /data-public-gallery/);
+assert.match(contents["index.html"], /data-public-feed="all"/);
+assert.doesNotMatch(contents["index.html"], /data-public-archive|data-public-gallery/);
+assert.doesNotMatch(contents["index.html"], /id="archive"|id="gallery"/);
 
 for (const file of pages) {
   assert.match(contents[file], /name="yuriissa-api-base"/, file + " must keep the public API base");
@@ -34,5 +35,8 @@ assert.match(publicContent, /async function loadArchive\(/);
 assert.match(publicContent, /async function loadGallery\(/);
 assert.match(publicContent, /get\("\/archive"\)/);
 assert.match(publicContent, /get\("\/gallery"\)/);
+assert.match(publicContent, /repeat\(5,minmax\(0,1fr\)\)/);
+assert.match(publicContent, /public-image-viewer/);
+assert.match(publicContent, /viewer\.showModal\(\)/);
 
 console.log("Public page structure, navigation, translations, and collection bindings are valid.");
