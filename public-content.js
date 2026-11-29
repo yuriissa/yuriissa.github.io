@@ -141,7 +141,7 @@
   }
 
   async function loadProjectPage() {
-    const host = document.querySelector(".page-content .cards");
+    const host = document.querySelector("[data-public-projects] .cards");
     if (!host) return;
     try {
       const data = await get("/posts");

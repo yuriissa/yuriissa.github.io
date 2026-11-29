@@ -83,3 +83,8 @@ assert.match(publicContent, /public-image-viewer/);
 assert.match(publicContent, /viewer\.showModal\(\)/);
 
 console.log("Public page structure, navigation, translations, and collection bindings are valid.");
+
+// Published projects may populate only the dedicated Personal Projects page, never the Projects category hub.
+assert.ok(contents["projects.html"].includes('data-public-projects'), "Personal Projects page must expose its dedicated content host");
+assert.ok(contents["projects-hub.html"].includes('id="project-categories"'), "Projects hub must preserve the three category cards");
+assert.ok(!contents["projects-hub.html"].includes('data-public-projects'), "Projects hub must not be a published-projects content host");
