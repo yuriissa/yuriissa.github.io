@@ -35,7 +35,7 @@ jobs:
 
           check_page "/" "data-public-archive"
           check_page "/articles.html" "data-public-articles"
-          check_page "/projects.html" "class="page-content""
+          check_page "/projects.html" 'class="page-content"'
           check_page "/designs.html" "data-public-gallery"
 
       - name: Verify public content APIs and origin policy
