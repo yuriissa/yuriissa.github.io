@@ -24,7 +24,7 @@ jobs:
             local status="000"
             for attempt in {1..10}; do
               status="$(curl --silent --show-error --connect-timeout 10 --max-time 25 -o page.html -w '%{http_code}' "https://yuriissa.github.io$path" || true)"
-              if [[ "$status" == "200" ]] && grep -q "$marker" page.html; then
+              if [[ "$status" == "200" ]] && grep -q "$marker" page.html && grep -q 'name="yuriissa-api-base"' page.html; then
                 return 0
               fi
               sleep 6
@@ -34,6 +34,8 @@ jobs:
           }
 
           check_page "/" "data-public-archive"
+          check_page "/articles.html" "data-public-articles"
+          check_page "/projects.html" "class="page-content""
           check_page "/designs.html" "data-public-gallery"
 
       - name: Verify public content APIs and origin policy
