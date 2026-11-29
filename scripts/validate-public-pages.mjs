@@ -17,7 +17,7 @@ assert.ok(contents["projects-hub.html"].includes('class="page-home-link" href="/
 assert.ok(contents["projects-hub.html"].includes('id="project-categories"'));
 for (const file of ["projects.html","designs.html","articles.html"]) {
   assert.ok(contents[file].includes('class="page-home-link" href="/#home">HOME'));
-  assert.ok(contents[file].includes('href="/projects-hub.html"'));
+  assert.ok(contents[file].includes('href="/projects-hub.html#project-categories'));
 }
 
 assert.doesNotMatch(contents["gallery.html"], /data-public-archive|data-public-designs/);
@@ -29,7 +29,7 @@ assert.ok(contents["index.html"].includes('<div class="kicker">ABOUT</div>'));
 assert.ok(contents["index.html"].includes('<div class="kicker">PROJECTS</div>'));
 assert.ok(contents["index.html"].includes('<div class="kicker">CONTACT</div>'));
 assert.ok(read("style.css").includes(".content-section .kicker::before"));
-assert.ok(contents["index.html"].includes('<a href="/projects-hub.html">'));
+assert.ok(contents["index.html"].includes('<a href="/projects-hub.html#project-categories">'));
 
 for (const file of pages) {
   const page = contents[file];
