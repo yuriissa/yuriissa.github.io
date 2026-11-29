@@ -36,6 +36,7 @@ jobs:
           check_page "/" "data-public-archive"
           check_page "/articles.html" "data-public-articles"
           check_page "/projects.html" 'class="page-content"'
+          check_page "/designs.html" "data-public-designs"
           check_page "/designs.html" "data-public-gallery"
 
       - name: Verify public content APIs and origin policy
@@ -54,4 +55,12 @@ jobs:
             node -e "const d=require('./response.json'); if (!d || !Array.isArray(d.images)) process.exit(1);"
           done
 
-          echo "Public pages and the Gallery/Archive read APIs are available.";
+          posts_status="$(curl --silent --show-error --connect-timeout 10 --max-time 25 \
+            -H 'Origin: https://yuriissa.github.io' \
+            -H 'Accept: application/json' \
+            -D posts-headers.txt -o posts-response.json -w '%{http_code}' "$BASE/api/public/posts")"
+          test "$posts_status" = "200"
+          grep -qi '^access-control-allow-origin: https://yuriissa.github.io' posts-headers.txt
+          node -e "const d=require('./posts-response.json'); if (!d || !Array.isArray(d.posts)) process.exit(1);"
+
+          echo "Public pages and the posts, Gallery, and Archive APIs are available.";
