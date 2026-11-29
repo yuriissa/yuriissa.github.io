@@ -1,0 +1,55 @@
+name: Public site smoke test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public pages are published
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          check_page() {
+            local path="$1"
+            local marker="$2"
+            local status="000"
+            for attempt in {1..10}; do
+              status="$(curl --silent --show-error --connect-timeout 10 --max-time 25 -o page.html -w '%{http_code}' "https://yuriissa.github.io$path" || true)"
+              if [[ "$status" == "200" ]] && grep -q "$marker" page.html; then
+                return 0
+              fi
+              sleep 6
+            done
+            echo "Page $path did not become available with expected marker $marker (HTTP $status)." >&2
+            exit 1
+          }
+
+          check_page "/" "data-public-archive"
+          check_page "/designs.html" "data-public-gallery"
+
+      - name: Verify public content APIs and origin policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://yuri-issa-admin.yuri-issa37.workers.dev"
+
+          for route in /api/public/archive /api/public/gallery; do
+            status="$(curl --silent --show-error --connect-timeout 10 --max-time 25 \
+              -H 'Origin: https://yuriissa.github.io' \
+              -H 'Accept: application/json' \
+              -D headers.txt -o response.json -w '%{http_code}' "$BASE$route")"
+            test "$status" = "200"
+            grep -qi '^access-control-allow-origin: https://yuriissa.github.io' headers.txt
+            node -e "const d=require('./response.json'); if (!d || !Array.isArray(d.images)) process.exit(1);"
+          done
+
+          echo "Public pages and the Gallery/Archive read APIs are available.";
