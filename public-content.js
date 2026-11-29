@@ -204,6 +204,41 @@
   }
 
 
+  async function loadArchive() {
+    const host = document.querySelector("[data-public-archive]");
+    if (!host) return;
+    const isArabic = document.documentElement.lang === "ar";
+    try {
+      const data = await get("/archive");
+      const images = (data.images || []).filter(item => item && typeof item === "object");
+      if (!images.length) {
+        host.replaceChildren(make("p", "page-note", isArabic ? "لا توجد صور منشورة في الأرشيف حتى الآن." : "No public archive images are available yet."));
+        return;
+      }
+      const grid = make("div", "public-gallery-grid");
+      for (const item of images) {
+        const src = safeImage(item.image_url);
+        if (!src) continue;
+        const figure = make("figure", "public-gallery-item");
+        const image = make("img");
+        image.src = src;
+        image.alt = item.alt_text || item.filename || "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        figure.append(image);
+        if (item.alt_text) figure.append(make("figcaption", "", item.alt_text));
+        grid.append(figure);
+      }
+      if (!grid.children.length) {
+        host.replaceChildren(make("p", "page-note", isArabic ? "لا توجد صور صالحة للعرض في الأرشيف." : "No displayable archive images are available yet."));
+      } else {
+        host.replaceChildren(grid);
+      }
+    } catch (_) {
+      host.replaceChildren(make("p", "page-note", isArabic ? "تعذّر تحميل الأرشيف حاليًا. يرجى المحاولة لاحقًا." : "The public archive could not be loaded right now. Please try again later."));
+    }
+  }
+
   async function loadArticlePage() {
     const id = new URLSearchParams(location.search).get("id");
     const host = document.querySelector("[data-public-article]");
@@ -248,5 +283,6 @@
   loadProjectPage();
   loadArticlesPage();
   loadGallery();
+  loadArchive();
   loadArticlePage();
 })();
