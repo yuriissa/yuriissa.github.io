@@ -75,7 +75,12 @@ for (const file of pages) {
   assert.ok(contents[file].includes(expectedArchiveLink), file + " must link directly to the Archive images");
   assert.ok(contents[file].includes(expectedGalleryLink), file + " must link directly to the Gallery images");
   for (const [, target] of contents[file].matchAll(/href="([^"#?]+\.html)(?:[?#][^"]*)?"/g)) {
-    assert.ok(existsSync(new URL("../" + target, import.meta.url)), file + " links to missing page " + target);
+    if (target.startsWith("https://yuriissa.github.io/")) {
+      const pathname = new URL(target).pathname.slice(1);
+      assert.ok(existsSync(new URL("../" + pathname, import.meta.url)), file + " links to missing page " + target);
+    } else {
+      assert.ok(existsSync(new URL("../" + target, import.meta.url)), file + " links to missing page " + target);
+    }
   }
 }
 
