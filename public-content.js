@@ -31,7 +31,7 @@
 
   function postCard(post) {
     const card = make("article", "info-card");
-    const title = make("h3", "", post.title || (post.type === "article" ? "Article" : "Project"));
+    const title = make("h3", "", post.title || (post.type === "article" ? "Article" : post.type === "design" ? "Design" : "Project"));
     const summary = make("p", "", post.summary || "");
     card.append(title, summary);
     if (post.image_url) {
@@ -68,7 +68,7 @@
       const posts = (data.posts || []).filter(post =>
         post && typeof post === "object" &&
         typeof post.id === "string" && /^[A-Za-z0-9-]{16,64}$/.test(post.id) &&
-        (post.type === "article" || post.type === "project")
+        (post.type === "article" || post.type === "project" || post.type === "design")
       );
       const limit = Math.max(1, Math.min(12, Number(host.dataset.limit) || 6));
       if (!posts.length) {
@@ -148,6 +148,27 @@
       const note = document.querySelector(".page-content .page-note");
       if (note) note.textContent = "Projects published through the YURI ISSA administration panel.";
     } catch (_) { /* Leave the existing page intact when the API is unavailable. */ }
+  }
+
+  async function loadDesignsPage() {
+    const host = document.querySelector("[data-public-designs]");
+    if (!host) return;
+    const isArabic = document.documentElement.lang === "ar";
+    try {
+      const data = await get("/posts");
+      const designs = (data.posts || []).filter(post =>
+        post && typeof post === "object" &&
+        typeof post.id === "string" && /^[A-Za-z0-9-]{16,64}$/.test(post.id) &&
+        post.type === "design"
+      );
+      if (!designs.length) {
+        host.replaceChildren(make("p", "page-note", isArabic ? "لا توجد تصاميم منشورة حتى الآن." : "No published designs are available yet."));
+        return;
+      }
+      host.replaceChildren(...designs.map(postCard));
+    } catch (_) {
+      host.replaceChildren(make("p", "page-note", isArabic ? "تعذّر تحميل التصاميم حاليًا. يرجى المحاولة لاحقًا." : "Published designs could not be loaded right now. Please try again later."));
+    }
   }
 
   async function loadGallery() {
@@ -248,7 +269,7 @@
       const post = data.post;
       if (!post) throw new Error("Unavailable");
       document.title = (post.title || "YURI ISSA") + " — YURI ISSA";
-      host.replaceChildren(make("div", "kicker", post.type === "article" ? "PUBLISHED ARTICLE" : "PUBLISHED PROJECT"));
+      host.replaceChildren(make("div", "kicker", post.type === "article" ? "PUBLISHED ARTICLE" : post.type === "design" ? "PUBLISHED DESIGN" : "PUBLISHED PROJECT"));
       host.append(make("h1", "", post.title || ""));
       if (post.image_url) {
         const src = safeImage(post.image_url);
@@ -282,6 +303,7 @@
   loadArticles();
   loadProjectPage();
   loadArticlesPage();
+  loadDesignsPage();
   loadGallery();
   loadArchive();
   loadArticlePage();
