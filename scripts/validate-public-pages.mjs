@@ -7,7 +7,8 @@ const contents = Object.fromEntries(pages.map((file) => [file, read(file)]));
 
 assert.match(contents["archive.html"], /data-public-archive/);
 assert.doesNotMatch(contents["archive.html"], /data-public-gallery|data-public-designs/);
-assert.match(contents["gallery.html"], /data-public-gallery/);\n
+assert.match(contents["gallery.html"], /data-public-gallery/);
+
 assert.match(contents["projects-hub.html"], /<h1>Projects &amp; creations<\/h1>/);
 assert.match(contents["projects-hub.html"], /Personal Projects[\s\S]*My Designs[\s\S]*Articles &amp; Insights/);
 assert.match(contents["projects-hub.html"], /href="projects\.html">VIEW PROJECTS/);
@@ -24,7 +25,11 @@ assert.doesNotMatch(contents["gallery.html"], /data-public-archive|data-public-d
 assert.match(contents["designs.html"], /data-public-designs/);
 assert.doesNotMatch(contents["designs.html"], /data-public-gallery/);
 assert.doesNotMatch(contents["index.html"], /data-public-feed="all"|id="latest-posts"|LATEST POSTS|Latest posts/);
-assert.match(contents["index.html"], /id="projects"/);\nassert.match(contents["index.html"], /<div class="kicker">ABOUT<\\/div>/);\nassert.match(contents["index.html"], /<div class="kicker">PROJECTS<\\/div>/);\nassert.match(contents["index.html"], /<div class="kicker">CONTACT<\\/div>/);\nassert.match(read("style.css"), /\\.content-section \\.kicker::before/);
+assert.match(contents["index.html"], /id="projects"/);
+assert.match(contents["index.html"], /<div class="kicker">ABOUT<\\/div>/);
+assert.match(contents["index.html"], /<div class="kicker">PROJECTS<\\/div>/);
+assert.match(contents["index.html"], /<div class="kicker">CONTACT<\\/div>/);
+assert.match(read("style.css"), /\\.content-section \\.kicker::before/);
 assert.match(contents["index.html"], /<a href="projects-hub\.html">[\s\S]*?<span class="nav-label">Projects<\/span>/);
 const siteContent = read("content.js");
 assert.doesNotMatch(siteContent, /A personal world of ideas \.\.\.|Imagination Without Limits\./);
