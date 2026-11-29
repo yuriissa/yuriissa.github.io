@@ -14,10 +14,10 @@ assert.match(contents["projects-hub.html"], /Personal Projects[\s\S]*My Designs[
 assert.match(contents["projects-hub.html"], /href="projects\.html">VIEW PROJECTS/);
 assert.match(contents["projects-hub.html"], /href="designs\.html">VIEW DESIGNS/);
 assert.match(contents["projects-hub.html"], /href="articles\.html">VIEW ARTICLES/);
-assert.match(contents["projects-hub.html"], /class="page-home-link" href="\\/#home">HOME/);
+assert.match(contents["projects-hub.html"], /class="page-home-link" href="\/#home">HOME/);
 assert.match(contents["projects-hub.html"], /<a class="active" href="projects-hub\.html">[\s\S]*<span class="nav-label">Projects<\/span>/);
 for (const file of ["projects.html","designs.html","articles.html"]) {
-  assert.match(contents[file], /class="page-home-link" href="\\/#home">HOME/);
+  assert.match(contents[file], /class="page-home-link" href="\/#home">HOME/);
   assert.match(contents[file], /href="projects-hub\.html"/);
 }
 
