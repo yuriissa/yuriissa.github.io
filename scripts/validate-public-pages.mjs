@@ -11,7 +11,9 @@ assert.match(contents["gallery.html"], /data-public-gallery/);
 assert.doesNotMatch(contents["gallery.html"], /data-public-archive|data-public-designs/);
 assert.match(contents["designs.html"], /data-public-designs/);
 assert.doesNotMatch(contents["designs.html"], /data-public-gallery/);
-assert.match(contents["index.html"], /data-public-feed="all"/);
+assert.doesNotMatch(contents["index.html"], /data-public-feed="all"|id="latest-posts"|LATEST POSTS|Latest posts/);
+assert.match(contents["index.html"], /id="projects"/);
+assert.match(contents["index.html"], /WorkTime[\s\S]*Experiments[\s\S]*Future projects/);
 assert.doesNotMatch(contents["index.html"], /data-public-archive|data-public-gallery/);
 assert.doesNotMatch(contents["index.html"], /id="archive"|id="gallery"/);
 

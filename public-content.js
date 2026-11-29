@@ -337,10 +337,8 @@
   }
 
   addStyles();
-  loadHomeFeed();
-  const homeLanguageObserver = new MutationObserver(() => { loadHomeFeed(); loadArticlesPage(); });
+  const homeLanguageObserver = new MutationObserver(() => { loadArticlesPage(); });
   homeLanguageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  loadProjects();
   loadArticles();
   loadProjectPage();
   loadArticlesPage();
