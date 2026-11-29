@@ -31,6 +31,16 @@ assert.ok(contents["index.html"].includes('<div class="kicker">PROJECTS</div>'))
 assert.ok(contents["index.html"].includes('<div class="kicker">CONTACT</div>'));
 assert.ok(read("style.css").includes(".content-section .kicker::before"));
 assert.match(contents["index.html"], /<a href="projects-hub\.html">[\s\S]*?<span class="nav-label">Projects<\/span>/);
+
+for (const file of pages) {
+  const nav = contents[file].match(/<nav class="nav"[^>]*>[\\s\\S]*?<\\/nav>/)?.[0] ?? "";
+  assert.match(nav, /href="\\/#home"[\\s\\S]*?<span class="nav-label">Home<\\/span>/, file + " Home must open the homepage");
+  assert.match(nav, /href="\\/projects-hub\\.html"[\\s\\S]*?<span class="nav-label">Projects<\\/span>/, file + " Projects must open the category hub");
+  assert.match(nav, /href="\\/archive\\.html"[\\s\\S]*?<span class="nav-label">Archive<\\/span>/, file + " Archive must open its page");
+  assert.match(nav, /href="\\/gallery\\.html"[\\s\\S]*?<span class="nav-label">Gallery<\\/span>/, file + " Gallery must open its page");
+  assert.match(nav, /href="\\/#contact"[\\s\\S]*?<span class="nav-label">Contact<\\/span>/, file + " Contact must scroll to the homepage contact section");
+}
+
 const siteContent = read("content.js");
 assert.doesNotMatch(siteContent, /A personal world of ideas \.\.\.|Imagination Without Limits\./);
 assert.match(siteContent, /description: "A personal world of ideas<br>Imagination Without Limits",/);
