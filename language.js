@@ -88,7 +88,8 @@
       ".page-intro .kicker":"04 / المعرض",
       ".page-intro h1":"معرض الصور",
       ".page-intro p":"مساحة لعرض الصور المختارة والأعمال المرئية المنشورة.",
-      ".page-content h2":"المعرض العام"
+      ".page-content h2":"المعرض العام",
+      ".page-content .view-all":"استكشف التصميمات المنشورة"
     }
   };
   const map = translations[page] || {};
