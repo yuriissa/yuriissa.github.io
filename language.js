@@ -57,7 +57,12 @@
       ".values .value:nth-child(4) > span:last-child":{html:"المعرفة<br>والمشاركة"},
       "#about .kicker":"نبذة عني",
       "#about h2":"لمحة عني",
-      "#about > p":"الفضول هو ما يقود الطريق. هذه مساحتي الشخصية لأعرّف بنفسي، وأجمع ما أبدعه، وأشارك الأفكار والتجارب التي ترسم رحلتي.",
+      ".about-copy p":"الفضول هو ما يقود الطريق. هذه مساحتي الشخصية لأعرّف بنفسي، وأجمع ما أبدعه، وأشارك الأفكار والتجارب التي ترسم رحلتي.",
+      ".about-copy .about-more":"اعرف المزيد ↗",
+      ".feature:nth-child(1) .num":"من أنا؟",
+      ".feature:nth-child(2) .num":"ما أبدعه",
+      ".feature:nth-child(3) .num":"لحظات من الزمن",
+      ".feature:nth-child(4) .num":"عالم بصري",
       "#projects .kicker":"المشاريع",
       "#projects h2":"المشاريع والإبداعات",
       "#projects > p":"مجموعة من المشاريع والأعمال الإبداعية.",
@@ -140,8 +145,14 @@
     }
   };
   const map = translations[page] || {};
+  const arabicTranslations = {
+    about: {
+      ".bio-kicker":"نبذة عني",
+      ".bio-back":"العودة إلى الرئيسية"
+    }
+  };
   const original = new Map();
-  const selectors = new Set([...Object.keys(map),".nav-label",".lang-current",".hero h1",".hero h1 span",".site-footer > div:first-child"]);
+  const selectors = new Set([...Object.keys(map),...Object.keys(arabicTranslations[page] || {}),".nav-label",".lang-current",".hero h1",".hero h1 span",".site-footer > div:first-child"]);
   selectors.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>original.set(el,el.innerHTML)));
   const setLeading=(el,value)=>{
     const node=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);
@@ -151,7 +162,8 @@
     original.forEach((html,el)=>{el.innerHTML=html;el.classList.remove("arabic-copy");el.removeAttribute("dir");});
     const arabic=lang==="ar";
     document.documentElement.lang=arabic?"ar":"en";
-    document.documentElement.dir=arabic?"rtl":"ltr";
+    /* Keep page layout fixed; only Arabic text nodes change direction. */
+    document.documentElement.dir="ltr";
     document.querySelectorAll(".nav-label").forEach((el,i)=>{if(arabic)el.textContent=navArabic[i];});
     const current=document.querySelector(".lang-current");
     if(current)current.textContent=arabic?"AR":"EN";
@@ -169,13 +181,18 @@
       });
       if(page==="index"){
         const h=document.querySelector(".hero h1");
-        if(h){setLeading(h,"مرحبًا، أنا");const name=h.querySelector("span");if(name)name.textContent="علي عيسى";}
+        if(h){setLeading(h,"مرحبًا، أنا");h.classList.add("arabic-copy");const name=h.querySelector("span");if(name)name.textContent="علي عيسى";}
       }
       const foot=document.querySelector(".site-footer > div:first-child");
       if(foot){
         const nodes=[...foot.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE);
         if(nodes.length)nodes[nodes.length-1].textContent=" © 2026 · جميع الحقوق محفوظة";
       }
+    }
+    if(arabic && page==="about"){
+      Object.entries(arabicTranslations.about).forEach(([sel,value])=>{
+        document.querySelectorAll(sel).forEach(el=>{el.textContent=value;});
+      });
     }
     if(page==="about" && !arabic){
       Object.entries(map).forEach(([sel,value])=>{
