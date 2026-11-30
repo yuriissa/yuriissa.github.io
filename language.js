@@ -162,8 +162,9 @@
     original.forEach((html,el)=>{el.innerHTML=html;el.classList.remove("arabic-copy");el.removeAttribute("dir");});
     const arabic=lang==="ar";
     document.documentElement.lang=arabic?"ar":"en";
-    /* Keep page layout fixed; only Arabic text nodes change direction. */
-    document.documentElement.dir="ltr";
+    /* Switch the whole site direction with the selected language. */
+    document.documentElement.dir=arabic?"rtl":"ltr";
+    document.documentElement.classList.toggle("lang-ar",arabic);
     document.querySelectorAll(".nav-label").forEach((el,i)=>{if(arabic)el.textContent=navArabic[i];});
     const current=document.querySelector(".lang-current");
     if(current)current.textContent=arabic?"AR":"EN";
