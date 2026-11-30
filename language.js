@@ -1,6 +1,11 @@
 /* Yuri Issa bilingual text layer — preserves the original layout. */
 (function(){
   const path = location.pathname.split("/").pop() || "index.html";
+  if(path === "about.html"){
+    document.documentElement.lang = "ar";
+    document.documentElement.dir = "rtl";
+    return;
+  }
   const page = path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
   const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
   const translations = {

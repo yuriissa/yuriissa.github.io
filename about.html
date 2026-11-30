@@ -28,6 +28,8 @@
     .bio-copy{color:#c6d0da;font:400 16px/2.05 "Cairo",Arial,sans-serif;text-align:right}
     .bio-copy p{margin:0 0 13px}
     .bio-copy p:last-child{margin-bottom:0}
+    .bio-intro-card{position:relative;isolation:isolate;margin-top:8px;padding:22px 24px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:linear-gradient(145deg,rgba(17,29,40,.92),rgba(7,12,18,.92))}
+    .bio-intro-card:before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;background:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,123,28,.22)) drop-shadow(0 0 5px rgba(109,241,22,.16));z-index:2}
     .bio-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
     .bio-interest{min-width:0;padding:21px 22px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(145deg,rgba(17,29,40,.92),rgba(7,12,18,.92));transition:border-color .2s,transform .2s}
     /* Neon frames for the six content cards */
@@ -48,12 +50,16 @@
     .bio-closing p{margin:0;color:#c6d0da;font:400 15px/2 "Cairo",Arial,sans-serif}
     .bio-motto{display:block;margin-top:18px;color:var(--green);font:800 clamp(15px,3vw,19px)/1.5 var(--font-display);direction:ltr;letter-spacing:1.4px;text-shadow:0 0 15px rgba(109,241,22,.22)}
     .bio-back{display:flex;width:max-content;margin:27px auto 0;text-decoration:none;direction:ltr}
+    .bio-back{position:relative;isolation:isolate;border:1.5px solid transparent;background:linear-gradient(145deg,#0a131d,#05090e) padding-box;box-shadow:0 0 9px rgba(255,123,28,.24),0 0 13px rgba(109,241,22,.18);text-shadow:none}
+    .bio-back:before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;background:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,123,28,.22)) drop-shadow(0 0 5px rgba(109,241,22,.16));z-index:2}
+    .bio-back:hover{background:linear-gradient(145deg,#101d28,#080e14) padding-box;color:var(--green);box-shadow:0 0 12px rgba(255,123,28,.3),0 0 17px rgba(109,241,22,.24)}
     @media(max-width:680px){
       .bio-wrap{width:min(94%,560px);margin:24px auto 40px}
       .bio-card{padding:24px 17px;border-radius:16px}
       .bio-interests{grid-template-columns:1fr;gap:12px}
       .bio-interest{padding:18px}
       .bio-copy{font-size:14px;line-height:1.95}
+      .bio-intro-card{padding:18px}
       .bio-section{margin-top:27px}
       .bio-vision,.bio-identity{padding:18px}
       .bio-back{padding:11px 18px;font-size:12px}
@@ -72,7 +78,7 @@
 
         <section class="bio-section" aria-labelledby="bio-intro-title">
           <h2 class="bio-section-title" id="bio-intro-title">من أنا؟</h2>
-          <div class="bio-copy">
+          <div class="bio-copy bio-intro-card">
             <p>أهلاً وسهلاً بكم في موقعي الشخصي.</p>
             <p>أنا علي عيسى (YURI ISSA)، أقيم في سوريا، وأمتلك شغفاً بالمعرفة والاستكشاف والتعرّف على عوالم جديدة ومختلفة.</p>
             <p>منذ الصغر، أحببت القراءة والاطلاع وجمع المعلومات الثقافية والعلمية، وكان لدي فضول دائم لاكتشاف الأشياء الجديدة والتعرّف على مختلف الأفكار والتجارب. وما زال حب المعرفة والاستكشاف جزءاً أساسياً من اهتماماتي حتى اليوم.</p>
@@ -144,5 +150,6 @@
       </div>
     </article>
   </main>
+  <script src="language.js"></script>
 </body>
 </html>
