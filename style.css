@@ -292,7 +292,7 @@ a{color:inherit;text-decoration:none}
   overflow:hidden;
   border:1.5px solid rgba(255,123,28,0.68);
   border-radius:14px;
-  padding:18px 18px 14px;
+  padding:18px 72px 14px 18px;
   background:
     radial-gradient(circle at 82% 52%, rgba(255,123,28,0.09) 0%, transparent 58%),
     linear-gradient(145deg, #0b1118 0%, #06090e 100%);
@@ -332,7 +332,7 @@ a{color:inherit;text-decoration:none}
   font-size:22px;
   font-weight:800;
   color:var(--orange);
-  margin-bottom:14px;
+  margin-bottom:10px;
   line-height:1;
 }
 .feature.green .num{color:var(--green)}
@@ -349,22 +349,22 @@ a{color:inherit;text-decoration:none}
   line-height:1.4;
   color:#b6bec8;
   margin:0;
-  max-width:155px;
+  max-width:none;
 }
 .feature-icon{
   position:absolute;
   right:18px;
-  top:52px;
-  width:42px;
-  height:42px;
+  top:18px;
+  width:36px;
+  height:36px;
   color:var(--orange);
   display:flex;
   align-items:center;
   justify-content:center;
 }
 .feature-icon svg{
-  width:38px;
-  height:38px;
+  width:32px;
+  height:32px;
   stroke:currentColor;
   fill:none;
   stroke-width:1.8;
