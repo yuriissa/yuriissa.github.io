@@ -1,7 +1,7 @@
 /* Yuri Issa bilingual text layer — preserves the original layout. */
 (function(){
   const path = location.pathname.split("/").pop() || "index.html";
-  const page = path === "about.html" ? "about" : path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
+  const page = path === "about.html" ? "about" : path === "article.html" ? "article" : path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
   const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
   const translations = {
     about: {
@@ -90,6 +90,11 @@
       ".contact-links .contact-link:nth-child(2)":"واتساب",
       ".contact-links .contact-link:nth-child(3)":"تيليغرام",
       ".contact-links .contact-link:nth-child(4)":"وي تشات"
+    },
+    article: {
+      ".nav a:nth-child(1) .nav-label":"الرئيسية",
+      ".nav a:nth-child(2) .nav-label":"المشاريع",
+      ".nav a:nth-child(3) .nav-label":"المقالات"
     },
     projectsHub: {
       ".page-intro .kicker":"02 / المشاريع",
