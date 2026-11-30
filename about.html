@@ -30,6 +30,9 @@
     .bio-copy p:last-child{margin-bottom:0}
     .bio-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
     .bio-interest{min-width:0;padding:21px 22px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(145deg,rgba(17,29,40,.92),rgba(7,12,18,.92));transition:border-color .2s,transform .2s}
+    /* Neon frames for the six content cards */
+    .bio-interest,.bio-vision,.bio-identity{position:relative;isolation:isolate}
+    .bio-interest:before,.bio-vision:before,.bio-identity:before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;background:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,123,28,.22)) drop-shadow(0 0 5px rgba(109,241,22,.16));z-index:2}
     .bio-interest:hover{transform:translateY(-3px);border-color:rgba(109,241,22,.38)}
     .bio-interest-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
     .bio-interest-icon{width:39px;height:39px;display:grid;place-items:center;flex:0 0 39px;border:1px solid rgba(255,123,28,.35);border-radius:11px;color:var(--orange);background:rgba(255,123,28,.07)}
