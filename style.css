@@ -1059,3 +1059,33 @@ body.wechat-modal-open{overflow:hidden}
 .feature[href="#projects"]:hover{
   border-color:transparent;
 }
+
+
+/* Homepage DISCOVER MORE button — matching orange/green neon frame */
+.hero .glow-btn{
+  position:relative;
+  isolation:isolate;
+  border:1.5px solid transparent;
+  background:linear-gradient(145deg,rgba(11,17,24,.96),rgba(5,9,14,.98)) padding-box;
+  box-shadow:0 6px 18px rgba(0,0,0,.38),0 0 9px rgba(255,123,28,.12),0 0 11px rgba(109,241,22,.09);
+}
+.hero .glow-btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:1.5px;
+  border-radius:inherit;
+  background:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  filter:drop-shadow(0 0 5px rgba(255,123,28,.38)) drop-shadow(0 0 7px rgba(109,241,22,.25));
+}
+.hero .glow-btn:hover{
+  border-color:transparent;
+  background:linear-gradient(145deg,rgba(35,19,9,.98),rgba(8,10,14,.98)) padding-box;
+  color:var(--orange-bright);
+  box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 16px rgba(255,123,28,.2),0 0 12px rgba(109,241,22,.12);
+  text-shadow:0 0 8px rgba(255,140,40,.5);
+}
