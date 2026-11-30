@@ -317,7 +317,7 @@ a{color:inherit;text-decoration:none}
 }
 .feature-visual{
   display:block;
-  width:80%;
+  width:94%;
   height:66px;
   margin:0 auto 7px;
   overflow:hidden;
@@ -327,8 +327,9 @@ a{color:inherit;text-decoration:none}
 }
 .feature-visual svg{
   display:block;
-  width:100%;
+  width:85%;
   height:100%;
+  margin:0 auto;
 }
 .feature .num{
   font-family:var(--font-display);
