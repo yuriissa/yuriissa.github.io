@@ -1,34 +1,144 @@
 <!doctype html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="السيرة الشخصية لعلي عيسى – YURI ISSA">
+  <meta name="description" content="السيرة الشخصية لعلي عيسى – YURI ISSA: المعرفة والاستكشاف والتكنولوجيا والمغامرة.">
+  <meta name="theme-color" content="#020407">
   <title>About Me | YURI ISSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    .bio-wrap{max-width:900px;margin:48px auto;padding:0 5%}
-    .bio-card{padding:clamp(22px,5vw,42px);border:1px solid rgba(255,123,28,.62);border-radius:16px;background:linear-gradient(145deg,#101a25 0%,#060b11 100%);box-shadow:0 0 18px rgba(255,123,28,.14)}
-    .bio-card h1{font-family:var(--font-display);font-size:clamp(27px,5vw,40px);margin:8px 0 8px}
-    .bio-tagline{color:var(--green);font-weight:700;margin:0 0 26px}
-    .bio-card p{color:#c3ccd6;line-height:2;font-size:16px}
-    .bio-card p[dir=rtl]{text-align:right}
-    .bio-back{display:inline-flex;margin-top:18px;text-decoration:none}
+    .bio-wrap{width:min(1040px,92%);margin:44px auto 64px}
+    .bio-card{position:relative;overflow:hidden;padding:clamp(22px,5vw,54px);border:1px solid rgba(255,123,28,.32);border-radius:20px;background:linear-gradient(145deg,rgba(13,23,33,.98),rgba(4,8,13,.98));box-shadow:0 18px 48px rgba(0,0,0,.42)}
+    .bio-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--orange),var(--green));opacity:.95}
+    .bio-card:after{content:"Y";position:absolute;left:-18px;top:24px;font:900 clamp(150px,24vw,280px)/1 var(--font-display);color:rgba(255,255,255,.018);pointer-events:none}
+    .bio-content{position:relative;z-index:1}
+    .bio-head{text-align:center;padding:8px 0 30px;border-bottom:1px solid rgba(255,255,255,.09)}
+    .bio-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--orange);font:800 12px var(--font-display);letter-spacing:2px;direction:ltr}
+    .bio-kicker:before,.bio-kicker:after{content:"";width:24px;height:1px;background:linear-gradient(90deg,var(--orange),transparent)}
+    .bio-head h1{margin:17px 0 10px;color:#fff;font:800 clamp(27px,5vw,43px)/1.35 "Cairo",Arial,sans-serif}
+    .bio-head h1 span{display:block;color:var(--orange);font:900 clamp(24px,4.4vw,36px)/1.25 var(--font-display);direction:ltr;letter-spacing:1px}
+    .bio-tagline{margin:15px 0 0;color:var(--green);font:700 clamp(15px,2.4vw,18px)/1.8 "Cairo",Arial,sans-serif}
+    .bio-section{margin-top:34px}
+    .bio-section-title{display:flex;align-items:center;gap:12px;margin:0 0 17px;color:#fff;font:800 clamp(19px,3vw,23px)/1.5 "Cairo",Arial,sans-serif}
+    .bio-section-title:before{content:"";width:4px;height:26px;flex:0 0 4px;border-radius:4px;background:linear-gradient(180deg,var(--orange),var(--green));box-shadow:0 0 12px rgba(255,123,28,.28)}
+    .bio-copy{color:#c6d0da;font:400 16px/2.05 "Cairo",Arial,sans-serif;text-align:right}
+    .bio-copy p{margin:0 0 13px}
+    .bio-copy p:last-child{margin-bottom:0}
+    .bio-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .bio-interest{min-width:0;padding:21px 22px;border:1px solid rgba(255,255,255,.09);border-radius:15px;background:linear-gradient(145deg,rgba(17,29,40,.92),rgba(7,12,18,.92));transition:border-color .2s,transform .2s}
+    .bio-interest:hover{transform:translateY(-3px);border-color:rgba(109,241,22,.38)}
+    .bio-interest-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .bio-interest-icon{width:39px;height:39px;display:grid;place-items:center;flex:0 0 39px;border:1px solid rgba(255,123,28,.35);border-radius:11px;color:var(--orange);background:rgba(255,123,28,.07)}
+    .bio-interest-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .bio-interest:nth-child(even) .bio-interest-icon{color:var(--green);border-color:rgba(109,241,22,.32);background:rgba(109,241,22,.06)}
+    .bio-interest h3{margin:0;color:#f5f7fa;font:700 17px/1.5 "Cairo",Arial,sans-serif}
+    .bio-interest p{margin:0;color:#b9c4cf;font:400 14px/1.95 "Cairo",Arial,sans-serif;text-align:right}
+    .bio-vision{padding:22px 24px;border-right:3px solid var(--green);border-radius:12px;background:linear-gradient(90deg,rgba(109,241,22,.035),rgba(255,123,28,.07));}
+    .bio-identity{padding:24px;border:1px solid rgba(255,123,28,.28);border-radius:15px;background:linear-gradient(135deg,rgba(255,123,28,.07),rgba(109,241,22,.035))}
+    .bio-identity-name{margin:0 0 12px;color:var(--orange);font:900 clamp(22px,4vw,30px)/1.3 var(--font-display);direction:ltr;letter-spacing:1.5px}
+    .bio-closing{text-align:center;margin-top:38px;padding:27px 16px 8px;border-top:1px solid rgba(255,255,255,.1)}
+    .bio-closing h2{margin:0 0 10px;color:#fff;font:800 clamp(21px,3.8vw,29px)/1.5 "Cairo",Arial,sans-serif}
+    .bio-closing p{margin:0;color:#c6d0da;font:400 15px/2 "Cairo",Arial,sans-serif}
+    .bio-motto{display:block;margin-top:18px;color:var(--green);font:800 clamp(15px,3vw,19px)/1.5 var(--font-display);direction:ltr;letter-spacing:1.4px;text-shadow:0 0 15px rgba(109,241,22,.22)}
+    .bio-back{display:flex;width:max-content;margin:27px auto 0;text-decoration:none;direction:ltr}
+    @media(max-width:680px){
+      .bio-wrap{width:min(94%,560px);margin:24px auto 40px}
+      .bio-card{padding:24px 17px;border-radius:16px}
+      .bio-interests{grid-template-columns:1fr;gap:12px}
+      .bio-interest{padding:18px}
+      .bio-copy{font-size:14px;line-height:1.95}
+      .bio-section{margin-top:27px}
+      .bio-vision,.bio-identity{padding:18px}
+      .bio-back{padding:11px 18px;font-size:12px}
+    }
   </style>
 </head>
 <body>
   <main class="bio-wrap">
     <article class="bio-card">
-      <div class="kicker">ABOUT</div>
-      <h1>YURI ISSA | علي عيسى</h1>
-      <p class="bio-tagline" dir="rtl">المعرفة، الاستكشاف، وعالم بلا حدود</p>
-      <p dir="rtl">مرحباً بكم في عالمي – YURI ISSA.</p>
-      <p dir="rtl">أنا علي عيسى، أقيم في سوريا، وأمتلك شغفاً بالمعرفة والاستكشاف والتعرّف على عوالم جديدة ومختلفة. منذ الصغر أحببت القراءة والاطلاع وجمع المعلومات الثقافية والعلمية، وكان لدي فضول دائم لاكتشاف ما وراء الأشياء وفهمها.</p>
-      <p dir="rtl">أهتم بالتقنية والألعاب، وأستمتع بالأفلام والمسلسلات الأجنبية والأنمي، كما أحب السباحة والغوص. أرى في هذه الاهتمامات نوافذ مختلفة للتعلّم والمتعة واكتشاف تجارب جديدة.</p>
-      <p dir="rtl">أما اسم YURI ISSA، فهو لقب شخصي رافقني منذ سنوات الطفولة، ارتبط بذكريات وشخصيات وأسماء أثارت فضولي، حتى أصبح جزءاً من هويتي على الإنترنت ومساحتي الخاصة للتعبير عن أفكاري وأعمالي.</p>
-      <p dir="rtl">هذا الموقع مساحة أجمع فيها ما أصنعه، وما أتعلمه، والأفكار والتجارب التي تشكّل رحلتي. أؤمن بأن الفضول والمعرفة يفتحان أبواباً لا تنتهي.</p>
-      <p><strong>YURI ISSA</strong><br>Curiosity Has No Limits.</p>
-      <a class="glow-btn bio-back" href="index.html#about">BACK TO HOME</a>
+      <div class="bio-content">
+        <header class="bio-head">
+          <div class="bio-kicker">ABOUT ME</div>
+          <h1>مرحباً بكم في عالمي <span>YURI ISSA</span></h1>
+          <p class="bio-tagline">المعرفة، الاستكشاف، وعالم بلا حدود</p>
+        </header>
+
+        <section class="bio-section" aria-labelledby="bio-intro-title">
+          <h2 class="bio-section-title" id="bio-intro-title">من أنا؟</h2>
+          <div class="bio-copy">
+            <p>أهلاً وسهلاً بكم في موقعي الشخصي.</p>
+            <p>أنا علي عيسى (YURI ISSA)، أقيم في سوريا، وأمتلك شغفاً بالمعرفة والاستكشاف والتعرّف على عوالم جديدة ومختلفة.</p>
+            <p>منذ الصغر، أحببت القراءة والاطلاع وجمع المعلومات الثقافية والعلمية، وكان لدي فضول دائم لاكتشاف الأشياء الجديدة والتعرّف على مختلف الأفكار والتجارب. وما زال حب المعرفة والاستكشاف جزءاً أساسياً من اهتماماتي حتى اليوم.</p>
+            <p>أجد متعتي في اكتشاف العالم من حولي، سواء من خلال القراءة والتعلّم أو عبر التجارب والمغامرات والعوالم الرقمية، وأؤمن بأن كل تجربة جديدة يمكن أن تمنحنا منظوراً مختلفاً للحياة وتوسّع آفاق تفكيرنا.</p>
+          </div>
+        </section>
+
+        <section class="bio-section" aria-labelledby="bio-interests-title">
+          <h2 class="bio-section-title" id="bio-interests-title">هواياتي واهتماماتي</h2>
+          <div class="bio-interests">
+            <article class="bio-interest">
+              <div class="bio-interest-top">
+                <span class="bio-interest-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg></span>
+                <h3>الثقافة والمعرفة</h3>
+              </div>
+              <p>أحب القراءة والاطلاع، واكتشاف المعلومات الثقافية والعلمية، والتعرّف على الأفكار والتجارب التي تثري المعرفة وتفتح آفاقاً جديدة للتفكير. وأجد في البحث والتعلّم متعة لا تنتهي، فالمعرفة بالنسبة إليّ رحلة مستمرة لا تتوقف عند حدود معينة.</p>
+            </article>
+            <article class="bio-interest">
+              <div class="bio-interest-top">
+                <span class="bio-interest-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></span>
+                <h3>المغامرة والاستكشاف</h3>
+              </div>
+              <p>أحب السباحة والغوص، وأجد في البحر وعالمه المليء بالأسرار متعة خاصة. فهناك عوالم مختلفة تستحق الاستكشاف، وتجارب تمنح الإنسان شعوراً بالمغامرة والارتباط بالطبيعة.</p>
+            </article>
+            <article class="bio-interest">
+              <div class="bio-interest-top">
+                <span class="bio-interest-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9l-2 2 2 2M16 9l2 2-2 2"/></svg></span>
+                <h3>التكنولوجيا والعوالم الرقمية</h3>
+              </div>
+              <p>أهوى الألعاب الإلكترونية، وأهتم بالتكنولوجيا والعالم الرقمي، وأستمتع باكتشاف كل ما هو جديد في هذا المجال. كما أجد في العوالم الرقمية مساحة واسعة للإبداع والتجربة والتعرّف على أفكار وتقنيات متجددة.</p>
+            </article>
+            <article class="bio-interest">
+              <div class="bio-interest-top">
+                <span class="bio-interest-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>
+                <h3>السينما والمسلسلات والأنمي</h3>
+              </div>
+              <p>أستمتع بمشاهدة الأفلام والمسلسلات الأجنبية، وأهتم بعالم الأنمي وما يقدمه من قصص متنوعة وشخصيات مميزة وعوالم خيالية واسعة. وأحب الأعمال التي تحمل أفكاراً عميقة وأحداثاً مشوقة وتترك أثراً في الذاكرة.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="bio-section" aria-labelledby="bio-vision-title">
+          <h2 class="bio-section-title" id="bio-vision-title">شغفي ورؤيتي للحياة</h2>
+          <div class="bio-vision bio-copy">
+            <p>أؤمن بأن العالم مليء بالأشياء التي تستحق الاكتشاف، وأن الفضول وحب التعلّم يمنحان الحياة طابعاً أكثر إثارة ومتعة.</p>
+            <p>أحب أن أبقى فضولياً، وأن أتعلم باستمرار، وألا أتوقف عن اكتشاف أشياء جديدة. فالعالم أوسع من حدود ما نعرفه، والحياة أكثر إثارة عندما ننظر إليها بعين الباحث والمستكشف.</p>
+            <p>أحب التكنولوجيا والمعرفة، وأستمتع بمتابعة الأفكار والتجارب التي توسّع آفاقي وتمنحني فرصة للتعرّف على عوالم مختلفة.</p>
+          </div>
+        </section>
+
+        <section class="bio-section" aria-labelledby="bio-name-title">
+          <h2 class="bio-section-title" id="bio-name-title">حكاية الاسم</h2>
+          <div class="bio-identity">
+            <h3 class="bio-identity-name">YURI ISSA</h3>
+            <div class="bio-copy">
+              <p>هو اللقب الذي اخترته ليكون هويتي الشخصية على الإنترنت، وهو اسم يحمل بالنسبة إليّ طابعاً خاصاً وارتباطاً بذكريات واهتمامات من سنوات الطفولة.</p>
+              <p>لقد رافقني هذا الاسم منذ سنوات، وأصبح جزءاً من هويتي الرقمية التي أعتز بها، وأستخدمها للتعبير عن شخصيتي واهتماماتي في العالم الافتراضي.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="bio-closing">
+          <h2>أهلاً بكم في عالمي</h2>
+          <p>يسعدني أن تكونوا جزءاً من هذا العالم الصغير الذي يحمل اسمي واهتماماتي، والذي يجمع بين حب المعرفة والثقافة وروح المغامرة وشغف التكنولوجيا والاستكشاف.</p>
+          <p>حيث تلتقي المعرفة بالخيال، والثقافة بالمغامرة، والتكنولوجيا بحب الاستكشاف.</p>
+          <span class="bio-motto">YURI ISSA · Curiosity Has No Limits</span>
+        </footer>
+        <a class="glow-btn bio-back" href="index.html#about">BACK TO HOME</a>
+      </div>
     </article>
   </main>
 </body>
