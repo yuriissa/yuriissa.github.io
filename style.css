@@ -930,16 +930,30 @@ body.wechat-modal-open{overflow:hidden}
 
 /* ================= ABOUT PROFILE ALTERNATIVE ================= */
 .about-panel{
+  position:relative;
   display:flex;
   align-items:center;
   gap:28px;
   max-width:1100px;
   margin:0 auto;
-  padding:24px 28px;
-  border:0;
+  padding:32px 36px;
+  border:1.5px solid transparent;
   border-radius:16px;
-  background:transparent;
-  box-shadow:none;
+  background:linear-gradient(145deg,#0a131d,#05090e) padding-box;
+  box-shadow:0 8px 24px rgba(0,0,0,.48),0 0 10px rgba(255,123,28,.13),0 0 12px rgba(109,241,22,.10);
+}
+.about-panel::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:1.5px;
+  border-radius:inherit;
+  background:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+  filter:drop-shadow(0 0 5px rgba(255,123,28,.38)) drop-shadow(0 0 7px rgba(109,241,22,.25));
 }
 .about-portrait-frame{
   position:relative;
@@ -978,7 +992,7 @@ body.wechat-modal-open{overflow:hidden}
 .about-copy p{max-width:760px}
 .about-more{margin-top:4px;text-decoration:none}
 @media(max-width:600px){
-  .about-panel{gap:16px;padding:18px 16px;border-radius:16px}
+  .about-panel{gap:16px;padding:24px 20px;border-radius:16px}
   .about-portrait-frame{width:clamp(92px,29vw,116px)}
   .about-copy h2{font-size:23px}
   .about-copy p{font-size:13px;line-height:1.6}
