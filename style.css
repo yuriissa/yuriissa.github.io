@@ -1123,3 +1123,5 @@ body.wechat-modal-open{overflow:hidden}
   box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 16px rgba(255,123,28,.2),0 0 12px rgba(109,241,22,.12);
   text-shadow:0 0 8px rgba(255,140,40,.5);
 }
+
+html[dir="rtl"] .bio-card:after{left:auto;right:-18px}
