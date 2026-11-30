@@ -912,15 +912,10 @@ body.wechat-modal-open{overflow:hidden}
   max-width:1100px;
   margin:0 auto;
   padding:24px 28px;
-  border:2px solid transparent;
+  border:0;
   border-radius:16px;
-  background:
-    linear-gradient(145deg,#101a25 0%,#060b11 100%) padding-box,
-    linear-gradient(125deg,#ff7b1c 0%,#6df116 100%) border-box;
-  box-shadow:
-    0 0 12px rgba(255,123,28,.32),
-    0 0 22px rgba(109,241,22,.24),
-    inset 0 1px 0 rgba(255,255,255,.035);
+  background:transparent;
+  box-shadow:none;
 }
 .about-portrait-frame{
   position:relative;
