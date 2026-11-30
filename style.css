@@ -358,7 +358,7 @@ a{color:inherit;text-decoration:none}
 }
 @media(max-width:480px){
   .feature{height:172px;padding:10px 14px 12px}
-  .feature-visual{height:61px;margin-bottom:6px}
+  .feature-visual{width:calc(100% - 14px);height:61px;margin:0 0 6px 14px}
 }
 /* Values Strip */
 .values{
