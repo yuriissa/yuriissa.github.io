@@ -902,3 +902,46 @@ body.wechat-modal-open{overflow:hidden}
   .value-popover{animation:none}
   .values .value,.value-popover-close{transition:none}
 }
+
+
+/* ================= ABOUT PROFILE ALTERNATIVE ================= */
+.about-panel{
+  display:flex;
+  align-items:center;
+  gap:28px;
+  max-width:1100px;
+  margin:0 auto;
+  padding:24px 28px;
+  border:1px solid rgba(255,123,28,.62);
+  border-radius:16px;
+  background:linear-gradient(145deg,#101a25 0%,#060b11 100%);
+  box-shadow:0 0 18px rgba(255,123,28,.14),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.about-portrait-frame{
+  flex:0 0 auto;
+  width:clamp(112px,18vw,148px);
+  aspect-ratio:1;
+  padding:4px;
+  border-radius:50%;
+  background:linear-gradient(125deg,#ff7b1c 0%,#ff7b1c 38%,#6df116 100%);
+  box-shadow:0 0 12px rgba(255,123,28,.55),0 0 22px rgba(109,241,22,.34);
+}
+.about-portrait{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  background:#05090e;
+}
+.about-copy{min-width:0;flex:1}
+.about-copy p{max-width:760px}
+.about-more{margin-top:4px;text-decoration:none}
+@media(max-width:600px){
+  .about-panel{gap:16px;padding:18px 16px;border-radius:16px}
+  .about-portrait-frame{width:clamp(92px,29vw,116px)}
+  .about-copy h2{font-size:23px}
+  .about-copy p{font-size:13px;line-height:1.6}
+  .about-more{padding:10px 16px;font-size:12px}
+}
