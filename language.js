@@ -1,7 +1,7 @@
 /* Yuri Issa bilingual text layer — preserves the original layout. */
 (function(){
   const path = location.pathname.split("/").pop() || "index.html";
-  const page = path === "about.html" ? "about" : path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
+  const page = path === "about.html" ? "about" : path === "article.html" ? "article" : path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
   const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
   const translations = {
     about: {
@@ -91,6 +91,11 @@
       ".contact-links .contact-link:nth-child(3)":"تيليغرام",
       ".contact-links .contact-link:nth-child(4)":"وي تشات"
     },
+    article: {
+      ".nav a:nth-child(1) .nav-label":"الرئيسية",
+      ".nav a:nth-child(2) .nav-label":"المشاريع",
+      ".nav a:nth-child(3) .nav-label":"المقالات"
+    },
     projectsHub: {
       ".page-intro .kicker":"02 / المشاريع",
       ".page-intro h1":"المشاريع والإبداعات",
@@ -162,8 +167,9 @@
     original.forEach((html,el)=>{el.innerHTML=html;el.classList.remove("arabic-copy");el.removeAttribute("dir");});
     const arabic=lang==="ar";
     document.documentElement.lang=arabic?"ar":"en";
-    /* Keep page layout fixed; only Arabic text nodes change direction. */
-    document.documentElement.dir="ltr";
+    /* Switch the whole site direction with the selected language. */
+    document.documentElement.dir=arabic?"rtl":"ltr";
+    document.documentElement.classList.toggle("lang-ar",arabic);
     document.querySelectorAll(".nav-label").forEach((el,i)=>{if(arabic)el.textContent=navArabic[i];});
     const current=document.querySelector(".lang-current");
     if(current)current.textContent=arabic?"AR":"EN";
