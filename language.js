@@ -1,14 +1,38 @@
 /* Yuri Issa bilingual text layer — preserves the original layout. */
 (function(){
   const path = location.pathname.split("/").pop() || "index.html";
-  if(path === "about.html"){
-    document.documentElement.lang = "ar";
-    document.documentElement.dir = "rtl";
-    return;
-  }
-  const page = path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
+  const page = path === "about.html" ? "about" : path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
   const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
   const translations = {
+    about: {
+      ".bio-head h1":{html:"Welcome to My World <span>YURI ISSA</span>"},
+      ".bio-tagline":"Knowledge, Exploration, and a World Without Limits",
+      "#bio-intro-title":"Who Am I?",
+      ".bio-intro-card p:nth-child(1)":"Welcome to my personal website.",
+      ".bio-intro-card p:nth-child(2)":"I am Ali Issa (YURI ISSA), based in Syria, with a passion for knowledge, exploration, and discovering new and different worlds.",
+      ".bio-intro-card p:nth-child(3)":"Since childhood, I have loved reading, learning, and collecting cultural and scientific information. I have always been curious about discovering new things and exploring different ideas and experiences. To this day, the love of knowledge and exploration remains an essential part of my interests.",
+      ".bio-intro-card p:nth-child(4)":"I enjoy discovering the world around me, whether through reading and learning, real-life experiences and adventures, or digital worlds. I believe every new experience can offer a different perspective on life and broaden the way we think.",
+      "#bio-interests-title":"My Hobbies & Interests",
+      ".bio-interest:nth-child(1) h3":"Culture & Knowledge",
+      ".bio-interest:nth-child(1) p":"I love reading, learning, and discovering cultural and scientific information, as well as exploring ideas and experiences that enrich knowledge and open new horizons for thought. Research and learning bring me endless enjoyment; to me, knowledge is a continuous journey with no fixed limits.",
+      ".bio-interest:nth-child(2) h3":"Adventure & Exploration",
+      ".bio-interest:nth-child(2) p":"I enjoy swimming and diving, and I find a special pleasure in the sea and its world full of mysteries. There are always new worlds worth exploring and experiences that give us a sense of adventure and a deeper connection with nature.",
+      ".bio-interest:nth-child(3) h3":"Technology & Digital Worlds",
+      ".bio-interest:nth-child(3) p":"I am passionate about video games and interested in technology and the digital world. I enjoy discovering everything new in this field and see digital worlds as a vast space for creativity, experimentation, and exploring ever-evolving ideas and technologies.",
+      ".bio-interest:nth-child(4) h3":"Cinema, TV Series & Anime",
+      ".bio-interest:nth-child(4) p":"I enjoy watching international films and TV series, and I am interested in anime and the diverse stories, distinctive characters, and imaginative worlds it offers. I appreciate works with deep ideas, compelling events, and stories that leave a lasting impression.",
+      "#bio-vision-title":"My Passion & Outlook on Life",
+      ".bio-vision p:nth-child(1)":"I believe the world is full of things worth discovering, and that curiosity and a love of learning make life more exciting and enjoyable.",
+      ".bio-vision p:nth-child(2)":"I love staying curious, learning continuously, and never stopping my journey of discovery. The world is far wider than the boundaries of what we know, and life becomes more exciting when we look at it through the eyes of a seeker and explorer.",
+      ".bio-vision p:nth-child(3)":"I love technology and knowledge, and enjoy following ideas and experiences that broaden my horizons and introduce me to different worlds.",
+      "#bio-name-title":"The Story Behind the Name",
+      ".bio-identity .bio-copy p:nth-child(1)":"YURI ISSA is the nickname I chose as my personal identity on the internet. It holds a special meaning for me and is connected to memories and interests from my childhood.",
+      ".bio-identity .bio-copy p:nth-child(2)":"This name has been with me for many years and has become a part of my digital identity, one I am proud of and use to express my personality and interests in the virtual world.",
+      ".bio-closing h2":"Welcome to My World",
+      ".bio-closing p:nth-of-type(1)":"I am happy to have you as part of this little world that carries my name and interests, bringing together a love of knowledge and culture with a spirit of adventure and a passion for technology and exploration.",
+      ".bio-closing p:nth-of-type(2)":"Where knowledge meets imagination, culture meets adventure, and technology meets the joy of discovery.",
+      ".bio-back":"BACK TO HOME"
+    },
     index: {
       ".public-feed-section .kicker":"06 / أحدث المنشورات",
       "#latestPostsHeading":"أحدث المنشورات",
@@ -127,6 +151,7 @@
     original.forEach((html,el)=>{el.innerHTML=html;el.classList.remove("arabic-copy");el.removeAttribute("dir");});
     const arabic=lang==="ar";
     document.documentElement.lang=arabic?"ar":"en";
+    document.documentElement.dir=arabic?"rtl":"ltr";
     document.querySelectorAll(".nav-label").forEach((el,i)=>{if(arabic)el.textContent=navArabic[i];});
     const current=document.querySelector(".lang-current");
     if(current)current.textContent=arabic?"AR":"EN";
@@ -151,6 +176,14 @@
         const nodes=[...foot.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE);
         if(nodes.length)nodes[nodes.length-1].textContent=" © 2026 · جميع الحقوق محفوظة";
       }
+    }
+    if(page==="about" && !arabic){
+      Object.entries(map).forEach(([sel,value])=>{
+        document.querySelectorAll(sel).forEach(el=>{
+          if(value && typeof value==="object" && value.html!==undefined)el.innerHTML=value.html;
+          else el.textContent=value;
+        });
+      });
     }
     document.querySelectorAll(".language-menu button").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.language===lang)));
     const toggle=document.querySelector(".lang");

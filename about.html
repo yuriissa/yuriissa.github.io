@@ -53,6 +53,10 @@
     .bio-back{position:relative;isolation:isolate;border:1.5px solid transparent;background:linear-gradient(145deg,#0a131d,#05090e) padding-box;box-shadow:0 0 9px rgba(255,123,28,.24),0 0 13px rgba(109,241,22,.18);text-shadow:none}
     .bio-back:before{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;background:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;filter:drop-shadow(0 0 4px rgba(255,123,28,.22)) drop-shadow(0 0 5px rgba(109,241,22,.16));z-index:2}
     .bio-back:hover{background:linear-gradient(145deg,#101d28,#080e14) padding-box;color:var(--green);box-shadow:0 0 12px rgba(255,123,28,.3),0 0 17px rgba(109,241,22,.24)}
+    html[lang="en"] .bio-copy,html[lang="en"] .bio-interest p{text-align:left;direction:ltr;font-family:Inter,Arial,sans-serif}
+    html[lang="en"] .bio-head h1,html[lang="en"] .bio-section-title,html[lang="en"] .bio-interest h3,html[lang="en"] .bio-closing h2{font-family:Inter,Arial,sans-serif}
+    html[lang="en"] .bio-head h1{line-height:1.2}
+    html[lang="en"] .bio-section-title:before{order:0}
     @media(max-width:680px){
       .bio-wrap{width:min(94%,560px);margin:24px auto 40px}
       .bio-card{padding:24px 17px;border-radius:16px}
