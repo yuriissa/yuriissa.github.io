@@ -155,7 +155,7 @@
     document.querySelectorAll(".nav-label").forEach((el,i)=>{if(arabic)el.textContent=navArabic[i];});
     const current=document.querySelector(".lang-current");
     if(current)current.textContent=arabic?"AR":"EN";
-    if(arabic){
+    if(arabic && page!=="about"){
       Object.entries(map).forEach(([sel,value])=>{
         document.querySelectorAll(sel).forEach(el=>{
           if(value && typeof value==="object" && value.html!==undefined)el.innerHTML=value.html;
