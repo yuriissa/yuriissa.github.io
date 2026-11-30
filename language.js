@@ -177,6 +177,14 @@
         if(nodes.length)nodes[nodes.length-1].textContent=" © 2026 · جميع الحقوق محفوظة";
       }
     }
+    if(page==="about" && !arabic){
+      Object.entries(map).forEach(([sel,value])=>{
+        document.querySelectorAll(sel).forEach(el=>{
+          if(value && typeof value==="object" && value.html!==undefined)el.innerHTML=value.html;
+          else el.textContent=value;
+        });
+      });
+    }
     document.querySelectorAll(".language-menu button").forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.language===lang)));
     const toggle=document.querySelector(".lang");
     if(toggle)toggle.setAttribute("aria-expanded","false");
