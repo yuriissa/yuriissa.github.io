@@ -130,19 +130,31 @@
       <span class="feature-visual" aria-hidden="true">
         <svg viewBox="0 0 320 88" role="presentation" preserveAspectRatio="xMidYMid slice">
 <defs>
-<linearGradient id="projectSceneBg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102b2b"/><stop offset=".55" stop-color="#142d36"/><stop offset="1" stop-color="#10151d"/></linearGradient>
-<linearGradient id="projectSceneDesk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#567b65"/><stop offset="1" stop-color="#203d39"/></linearGradient>
-<linearGradient id="projectSceneScreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#244d4b"/><stop offset="1" stop-color="#101d2a"/></linearGradient>
-<linearGradient id="projectSceneArt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc16b"/><stop offset=".5" stop-color="#ff8739"/><stop offset="1" stop-color="#83ee88"/></linearGradient>
-<radialGradient id="projectSceneLight"><stop stop-color="#7af0a0" stop-opacity=".3"/><stop offset="1" stop-color="#7af0a0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="projectMountainSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#142d39"/><stop offset=".58" stop-color="#9a6547"/><stop offset="1" stop-color="#f0a04d"/></linearGradient>
+  <linearGradient id="projectMountainFar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#456c68"/><stop offset="1" stop-color="#203d3d"/></linearGradient>
+  <linearGradient id="projectMountainNear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#31584e"/><stop offset="1" stop-color="#0d252b"/></linearGradient>
+  <linearGradient id="projectStudioRoof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5ff91"/><stop offset="1" stop-color="#4bbd83"/></linearGradient>
+  <linearGradient id="projectStudioWall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#405b50"/><stop offset="1" stop-color="#142b2e"/></linearGradient>
+  <radialGradient id="projectMountainSunGlow"><stop stop-color="#ffbf70" stop-opacity=".48"/><stop offset="1" stop-color="#ffbf70" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="320" height="88" fill="url(#projectSceneBg)"/><circle cx="245" cy="18" r="62" fill="url(#projectSceneLight)"/><path d="M0 72 Q76 62 151 70 T320 65 V88 H0Z" fill="#102329"/>
-<path d="M48 13 Q48 8 54 8 H194 Q200 8 200 14 V59 H48Z" fill="#7eaa8b"/><rect x="54" y="13" width="140" height="43" rx="3" fill="url(#projectSceneScreen)"/>
-<path d="M66 21 H112 V25 H66Z" fill="#ffb45c"/><path d="M66 31 H94 V34 H66Z" fill="#8df09b"/><path d="M66 40 H105 V44 H66Z" fill="#53d99c"/><path d="M121 20 L151 34 L121 49Z" fill="url(#projectSceneArt)"/><circle cx="170" cy="25" r="8" fill="#a9f36d"/><path d="M159 45 Q173 31 187 45" fill="none" stroke="#ff9a43" stroke-width="3" stroke-linecap="round"/>
-<path d="M40 61 H207 L222 74 H26Z" fill="url(#projectSceneDesk)"/>
-<path d="M234 22 L256 12 L269 18 L252 29Z" fill="#ff9b43"/><path d="M251 28 L266 20 L266 48 L251 56Z" fill="#315c50"/><path d="M246 55 L269 45 L278 50 L255 62Z" fill="#a8f36e"/><path d="M238 63 L287 63 L296 72 L228 72Z" fill="#27443d"/>
-<path d="M18 56 Q24 40 31 33 Q37 43 40 56Z" fill="#49bb83"/><path d="M27 58 V72" stroke="#b6ef77" stroke-width="2"/><path d="M12 73 H44" stroke="#6b9d70" stroke-width="3" stroke-linecap="round"/>
-<circle cx="214" cy="18" r="4" fill="#ffb65c"/><circle cx="294" cy="28" r="3" fill="#b9f36e"/>
+<rect width="320" height="88" fill="url(#projectMountainSky)"/>
+<circle cx="250" cy="27" r="36" fill="url(#projectMountainSunGlow)"/>
+<circle cx="250" cy="27" r="12" fill="#ffd18a"/>
+<path d="M0 64 L38 35 L65 53 L112 19 L154 57 L198 30 L236 56 L278 25 L320 53 V88 H0Z" fill="url(#projectMountainFar)"/>
+<path d="M91 33 L112 19 L130 39 L116 34 L111 28 L105 36Z M179 49 L198 30 L220 51 L202 44 L197 39 L191 47Z M260 43 L278 25 L297 47 L281 39 L277 34 L272 42Z" fill="#b9d69a" opacity=".82"/>
+<path d="M0 75 L54 49 L91 68 L143 39 L184 68 L228 46 L269 67 L320 43 V88 H0Z" fill="url(#projectMountainNear)"/>
+<path d="M0 82 Q66 66 122 78 T236 73 T320 76 V88 H0Z" fill="#0b1c23"/>
+<path d="M111 67 L151 45 L190 67Z" fill="#172f31"/>
+<path d="M135 61 L151 48 L168 61Z" fill="url(#projectStudioRoof)"/>
+<path d="M139 60 L139 76 L164 76 L164 60Z" fill="url(#projectStudioWall)"/>
+<rect x="146" y="64" width="11" height="9" rx="1" fill="#ffb45c"/>
+<path d="M151.5 64 V73.5 M146 68.5 H157" stroke="#ffe0a2" stroke-width=".8" opacity=".8"/>
+<path d="M134 77 H169" stroke="#a9f36e" stroke-width="2" stroke-linecap="round"/>
+<path d="M181 66 Q197 57 210 59" fill="none" stroke="#ffb45c" stroke-width="2" stroke-linecap="round"/>
+<path d="M184 72 Q201 64 219 66" fill="none" stroke="#9cf078" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="210" cy="59" r="3" fill="#ffb45c"/><circle cx="219" cy="66" r="2.5" fill="#a8f36e"/>
+<path d="M34 22 L39 13 L44 22 L39 31Z" fill="#bdf184" opacity=".85"/>
+<circle cx="70" cy="19" r="1.8" fill="#ffe2a2"/><circle cx="292" cy="16" r="2" fill="#ffe2a2"/>
 </svg>
       </span>
       <div class="num">WHAT I CREATE</div>
