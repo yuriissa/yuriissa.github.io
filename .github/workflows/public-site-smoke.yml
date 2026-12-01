@@ -84,8 +84,8 @@ jobs:
           grep -qi '^access-control-allow-origin: https://yuriissa.github.io' posts-headers.txt
           node -e "const d=require('./posts-response.json'); if (!d || !Array.isArray(d.posts)) process.exit(1);"
 
-          analytics_status="$(curl --silent --show-error --connect-timeout 10 --max-time 25 \\
-            -H 'Origin: https://yuriissa.github.io' -H 'Accept: application/json' \\
+          analytics_status="$(curl --silent --show-error --connect-timeout 10 --max-time 25 \
+            -H 'Origin: https://yuriissa.github.io' -H 'Accept: application/json' \
             -o analytics-response.json -w '%{http_code}' "$BASE/api/public/analytics")"
           test "$analytics_status" = "200"
           node -e "const d=require('./analytics-response.json'); if (!d || !d.today || !d.month || !d.online || !Array.isArray(d.daily)) process.exit(1);"
