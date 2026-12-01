@@ -1172,3 +1172,47 @@ html[dir="rtl"] .bio-language .lang{padding:0 16px 0 0}
 .site-header .lang{
   color:#ffffff!important;
 }
+
+
+/* YURI ISSA · Visitors analytics page */
+.visitors-page{min-height:100vh;padding:126px 5.2% 76px;background:radial-gradient(ellipse at 50% 0%,rgba(17,35,49,.55),transparent 42%),#03070b;color:#f5f7fa}
+.visitors-shell{width:min(1120px,100%);margin:0 auto}
+.visitors-hero{text-align:center;margin:0 auto 34px}
+.visitors-kicker{display:inline-block;color:#6df116;font:800 11px/1.5 Montserrat, sans-serif;letter-spacing:2.2px;text-shadow:0 0 10px rgba(109,241,22,.35)}
+.visitors-hero h1{margin:12px 0 10px;color:#fff;font:900 clamp(28px,5vw,46px)/1.15 Montserrat,sans-serif;letter-spacing:1px}
+.visitors-hero h1 span{color:#ff8a24;text-shadow:0 0 16px rgba(255,123,28,.25)}
+.visitors-intro{margin:0;color:#e8edf3;font-size:14px;line-height:1.8}
+.visitor-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 24px}
+.visitor-stat-card{position:relative;min-height:148px;padding:22px 18px;border:1px solid #183451;border-radius:14px;background:linear-gradient(145deg,#09121c,#05090e);box-shadow:0 0 16px rgba(109,241,22,.06),inset 0 0 22px rgba(255,123,28,.025);text-align:center}
+.visitor-stat-icon{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;margin-bottom:8px;border:1px solid rgba(109,241,22,.4);border-radius:10px;color:#6df116;background:rgba(109,241,22,.06);box-shadow:0 0 13px rgba(109,241,22,.12)}
+.visitor-stat-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.visitor-stat-value{display:block;color:#6df116;font:900 30px/1.15 Montserrat,sans-serif;text-shadow:0 0 13px rgba(109,241,22,.24);font-variant-numeric:tabular-nums}
+.visitor-stat-label{display:block;margin-top:8px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px}
+.visitor-live-dot{display:inline-block;width:7px;height:7px;margin-inline-end:6px;border-radius:50%;background:#6df116;box-shadow:0 0 9px #6df116;vertical-align:middle}
+.visitor-history{padding:24px;border:1px solid transparent;border-radius:16px;background:linear-gradient(145deg,#09121c,#05090e) padding-box;position:relative;isolation:isolate;box-shadow:0 0 18px rgba(255,123,28,.06),0 0 18px rgba(109,241,22,.05)}
+.visitor-history:before{content:"";position:absolute;inset:0;padding:1.2px;border-radius:inherit;background:linear-gradient(125deg,#ff7b1c,#6df116);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,123,28,.25)) drop-shadow(0 0 6px rgba(109,241,22,.18))}
+.visitor-history-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.visitor-history-head h2{margin:0;color:#ff8a24;font:800 17px/1.3 Montserrat,sans-serif;letter-spacing:.7px}
+.visitor-month-controls{display:flex;align-items:center;gap:10px}
+.visitor-month-controls button{width:36px;height:36px;margin:0;padding:0;border:1px solid #183451;border-radius:9px;background:#071426;color:#6df116;font-size:20px;cursor:pointer}
+.visitor-month-controls button:disabled{opacity:.35;cursor:not-allowed}
+.visitor-month-label{min-width:132px;text-align:center;color:#fff;font-weight:700;font-size:13px}
+.visitor-chart{display:grid;gap:9px;margin:0 0 22px}
+.visitor-chart-row{display:grid;grid-template-columns:48px minmax(0,1fr) 42px;align-items:center;gap:10px}
+.visitor-chart-day,.visitor-chart-count{color:#bfc8d3;font-size:11px;font-variant-numeric:tabular-nums}
+.visitor-chart-count{text-align:end;color:#fff}
+.visitor-chart-track{height:10px;border-radius:20px;background:#101e2d;overflow:hidden;border:1px solid rgba(24,52,81,.8)}
+.visitor-chart-bar{height:100%;min-width:2px;border-radius:20px;background:linear-gradient(90deg,#ff7b1c,#6df116);box-shadow:0 0 10px rgba(109,241,22,.25)}
+.visitor-table-wrap{overflow-x:auto;border:1px solid #183451;border-radius:10px}
+.visitor-table{width:100%;border-collapse:collapse;min-width:320px;font-size:12px}
+.visitor-table th,.visitor-table td{padding:11px 14px;text-align:start;border-bottom:1px solid rgba(24,52,81,.65);font-variant-numeric:tabular-nums}
+.visitor-table th{color:#6df116;background:#071426;font-weight:800}
+.visitor-table td{color:#e8edf3}
+.visitor-table tbody tr:last-child td{border-bottom:0}
+.visitor-table td:last-child,.visitor-table th:last-child{text-align:end}
+.visitor-empty,.visitor-status{color:#aeb9c6;text-align:center;font-size:12px;line-height:1.8;padding:18px}
+.visitor-status{min-height:42px}
+.visitors-footer{text-align:center;color:#7f8b98;font-size:11px;line-height:1.8;margin:22px auto 0}
+.visitors-page .site-footer{margin-top:30px}
+@media(max-width:900px){.visitor-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.visitors-page{padding:104px 5% 50px}.visitor-summary-grid{gap:10px}.visitor-stat-card{min-height:132px;padding:17px 10px}.visitor-stat-value{font-size:26px}.visitor-history{padding:18px 13px}.visitor-history-head{align-items:flex-start}.visitor-history-head h2{font-size:15px}.visitor-chart-row{grid-template-columns:38px minmax(0,1fr) 32px;gap:7px}}
