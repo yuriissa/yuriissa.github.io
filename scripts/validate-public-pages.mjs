@@ -110,6 +110,7 @@ assert.match(contents["index.html"], /href="\/archive\.html#archive-content"/, "
 assert.match(contents["index.html"], /href="https:\/\/yuriissa\.github\.io\/gallery\.html#gallery-content" data-force-page-navigation/);
 assert.match(contents["index.html"], /href="\/visitors\.html" data-force-page-navigation/);
 const visitorsPage = read("visitors.html");
+assert.match(read("about.html"), /name="yuriissa-api-base"/, "About page must participate in first-party visitor counting");
 assert.match(visitorsPage, /id="visitorChart"/);
 assert.match(visitorsPage, /id="onlineValue"/);
 assert.match(visitorsPage, /id="monthPrev"/);
