@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03070b">
+<meta name="yuriissa-api-base" content="https://yuri-issa-admin.yuri-issa37.workers.dev">
+<meta name="description" content="Live visitor insights and monthly visit history for the YURI ISSA website.">
+<title>Visitors · YURI ISSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="YURI ISSA home"><span class="brand-name">YURI <span>ISSA.</span></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="/#home"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span class="nav-label">Home</span></a>
+    <a href="/projects-hub.html#project-categories"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg><span class="nav-label">Projects</span></a>
+    <a href="/gallery.html#gallery-content" data-force-page-navigation><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><polyline points="21 16 15.5 10.5 6 20"/></svg><span class="nav-label">Gallery</span></a>
+    <a class="active" href="/visitors.html" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx=".6"/><rect x="13" y="8" width="3" height="10" rx=".6"/><rect x="19" y="5" width="2" height="13" rx=".5"/></svg><span class="nav-label">Visitors</span></a>
+    <a href="/#contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span class="nav-label">Contact</span></a>
+    <div class="lang-wrap">
+      <button class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language"><span class="lang-current">EN</span><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="language-menu" hidden>
+        <button type="button" data-language="en" aria-pressed="true">EN <span>English</span></button>
+        <button type="button" data-language="ar" aria-pressed="false">AR <span>العربية</span></button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="visitors-page">
+  <div class="visitors-shell">
+    <section class="visitors-hero">
+      <div class="visitors-kicker">YURI ISSA · VISITOR INSIGHTS</div>
+      <h1>VISITOR <span>STATISTICS</span></h1>
+      <p class="visitors-intro">A live view of the visitors exploring this personal world.</p>
+    </section>
+    <section class="visitor-summary-grid" aria-label="Visitor summary">
+      <article class="visitor-stat-card">
+        <span class="visitor-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+        <strong class="visitor-stat-value" id="onlineValue">—</strong>
+        <span class="visitor-stat-label" id="onlineLabel"><i class="visitor-live-dot"></i>ONLINE NOW</span>
+      </article>
+      <article class="visitor-stat-card">
+        <span class="visitor-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+        <strong class="visitor-stat-value" id="todayValue">—</strong>
+        <span class="visitor-stat-label" id="todayLabel">TODAY'S VISITORS</span>
+      </article>
+      <article class="visitor-stat-card">
+        <span class="visitor-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></svg></span>
+        <strong class="visitor-stat-value" id="monthValue">—</strong>
+        <span class="visitor-stat-label" id="monthLabel">THIS MONTH</span>
+      </article>
+      <article class="visitor-stat-card">
+        <span class="visitor-stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg></span>
+        <strong class="visitor-stat-value" id="viewsValue">—</strong>
+        <span class="visitor-stat-label" id="viewsLabel">PAGE VIEWS THIS MONTH</span>
+      </article>
+    </section>
+    <section class="visitor-history">
+      <div class="visitor-history-head">
+        <h2 id="monthlyTitle">MONTHLY VISITOR HISTORY</h2>
+        <div class="visitor-month-controls">
+          <button type="button" id="monthPrev" aria-label="Previous month">‹</button>
+          <span class="visitor-month-label" id="monthLabelText">—</span>
+          <button type="button" id="monthNext" aria-label="Next month" disabled>›</button>
+        </div>
+      </div>
+      <div class="visitor-chart" id="visitorChart" aria-label="Daily visitors chart"></div>
+      <div class="visitor-table-wrap">
+        <table class="visitor-table">
+          <thead><tr><th id="visitorsTableHeading">DAY</th><th id="visitorsTableCount">VISITORS</th><th id="visitorsTableViews">PAGE VIEWS</th></tr></thead>
+          <tbody id="visitorRows"></tbody>
+        </table>
+      </div>
+      <p class="visitor-empty" id="emptyDaily" hidden>No visits have been recorded for this month yet.</p>
+      <p class="visitor-status" id="analyticsStatus" role="status" aria-live="polite">Loading real visitor statistics…</p>
+    </section>
+    <p class="visitors-footer" id="visitorsFooter">Statistics are aggregated and do not display personal visitor information.</p>
+  </div>
+  <footer class="site-footer"><div><span class="footer-brand">YURI ISSA.</span> © 2026&nbsp; · &nbsp;All Rights Reserved</div></footer>
+</main>
+<script>
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.nav').classList.remove('open')));
+document.addEventListener('click',event=>{const link=event.target.closest('.nav a[data-force-page-navigation]');if(!link)return;event.preventDefault();event.stopImmediatePropagation();window.location.assign(link.href);},true);
+(() => {
+  const apiBase = document.querySelector('meta[name="yuriissa-api-base"]').content.replace(/\/$/,'');
+  const chart = document.getElementById('visitorChart');
+  const rows = document.getElementById('visitorRows');
+  const status = document.getElementById('analyticsStatus');
+  const monthLabel = document.getElementById('monthLabelText');
+  const prev = document.getElementById('monthPrev');
+  const next = document.getElementById('monthNext');
+  const today = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  const currentMonth = today.getUTCFullYear()+'-'+pad(today.getUTCMonth()+1);
+  let selectedMonth = currentMonth;
+  let latestData = null;
+  const language = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  const words = () => language()==='ar'
+    ? {loading:'جارٍ تحميل الإحصاءات…',error:'تعذر تحميل الإحصاءات حالياً. حاول تحديث الصفحة.',empty:'لا توجد زيارات مسجلة لهذا الشهر بعد.',online:'الموجودون الآن',today:'زوار اليوم',month:'زوار هذا الشهر',views:'مشاهدات هذا الشهر',day:'اليوم',visitors:'الزوار',pageViews:'المشاهدات',monthTitle:'سجل الزيارات الشهري'}
+    : {loading:'Loading visitor statistics…',error:'Visitor statistics are temporarily unavailable. Please try again.',empty:'No visits have been recorded for this month yet.',online:'ONLINE NOW',today:"TODAY'S VISITORS",month:'THIS MONTH',views:'PAGE VIEWS THIS MONTH',day:'DAY',visitors:'VISITORS',pageViews:'PAGE VIEWS',monthTitle:'MONTHLY VISITOR HISTORY'};
+  const monthDate = value => new Date(value+'-01T00:00:00Z');
+  const shiftMonth = (value,amount) => {const d=monthDate(value);d.setUTCMonth(d.getUTCMonth()+amount);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1);};
+  const formatMonth = value => new Intl.DateTimeFormat(language()==='ar'?'ar':'en',{month:'long',year:'numeric',timeZone:'UTC'}).format(monthDate(value));
+  const setText = (id,value) => {const el=document.getElementById(id);if(el)el.textContent=String(value);};
+  function render(data) {
+    latestData=data;
+    const t=words();
+    setText('onlineValue',data.online.visitors);
+    setText('todayValue',data.today.visitors);
+    setText('monthValue',data.month.visitors);
+    setText('viewsValue',data.month.views);
+    setText('onlineLabel',t.online);
+    setText('todayLabel',t.today);
+    setText('monthLabel',t.month);
+    setText('viewsLabel',t.views);
+    setText('monthlyTitle',t.monthTitle);
+    setText('visitorsTableHeading',t.day);
+    setText('visitorsTableCount',t.visitors);
+    setText('visitorsTableViews',t.pageViews);
+    setText('monthLabelText',formatMonth(selectedMonth));
+    prev.disabled=selectedMonth==='2020-01';
+    next.disabled=selectedMonth>=currentMonth;
+    chart.replaceChildren();rows.replaceChildren();
+    const daily=Array.isArray(data.daily)?data.daily:[];
+    const max=Math.max(1,...daily.map(item=>Number(item.visitors)||0));
+    const empty=document.getElementById('emptyDaily');
+    empty.hidden=daily.length>0;
+    if(!daily.length) empty.textContent=t.empty;
+    daily.forEach(item=>{
+      const day=Number(item.date.slice(-2));
+      const row=document.createElement('div');row.className='visitor-chart-row';
+      const dayText=document.createElement('span');dayText.className='visitor-chart-day';dayText.textContent=pad(day);
+      const track=document.createElement('div');track.className='visitor-chart-track';track.setAttribute('aria-hidden','true');
+      const bar=document.createElement('div');bar.className='visitor-chart-bar';bar.style.width=Math.max(1,(Number(item.visitors)/max)*100)+'%';track.append(bar);
+      const count=document.createElement('span');count.className='visitor-chart-count';count.textContent=String(item.visitors);
+      row.append(dayText,track,count);chart.append(row);
+      const tr=document.createElement('tr');
+      const dateCell=document.createElement('td');dateCell.textContent=new Intl.DateTimeFormat(language()==='ar'?'ar':'en',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(item.date+'T00:00:00Z'));
+      const visitorCell=document.createElement('td');visitorCell.textContent=String(item.visitors);
+      const viewCell=document.createElement('td');viewCell.textContent=String(item.views);
+      tr.append(dateCell,visitorCell,viewCell);rows.append(tr);
+    });
+  }
+  async function load() {
+    status.textContent=words().loading;
+    try {
+      const response=await fetch(apiBase+'/api/public/analytics?month='+encodeURIComponent(selectedMonth),{headers:{Accept:'application/json'},cache:'no-store',credentials:'omit'});
+      if(!response.ok) throw new Error('HTTP '+response.status);
+      const data=await response.json();
+      if(!data || !data.today || !data.month || !data.online || !Array.isArray(data.daily)) throw new Error('Invalid analytics response');
+      render(data);status.textContent='';
+    } catch(error) {
+      status.textContent=words().error;
+    }
+  }
+  prev.addEventListener('click',()=>{selectedMonth=shiftMonth(selectedMonth,-1);load();});
+  next.addEventListener('click',()=>{selectedMonth=shiftMonth(selectedMonth,1);load();});
+  window.addEventListener('yuriissa:languagechange',()=>{if(latestData)render(latestData);else load();});
+  load();
+  window.setInterval(load,30000);
+})();
+</script>
+<script src="language.js"></script>
+</body>
+</html>
