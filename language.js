@@ -95,7 +95,7 @@
       ".visitors-kicker":"YURI ISSA · إحصاءات الزوار",
       ".visitors-hero h1":{html:"إحصاءات <span>الزوار</span>"},
       ".visitors-intro":"نظرة مباشرة على حركة الزوار في عالمي الرقمي.",
-      "#onlineLabel":"الموجودون الآن",
+      "#onlineLabelText":"الموجودون الآن",
       "#todayLabel":"زوار اليوم",
       "#monthLabel":"زوار هذا الشهر",
       "#viewsLabel":"مشاهدات هذا الشهر",
