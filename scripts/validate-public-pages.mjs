@@ -116,3 +116,11 @@ assert.match(visitorsPage, /id="onlineValue"/);
 assert.match(visitorsPage, /id="monthPrev"/);
 assert.match(visitorsPage, /href="\/visitors.html"/);
 assert.match(contents["index.html"], /addEventListener\('click',[\s\S]*?data-force-page-navigation[\s\S]*?window\.location\.assign\(link\.href\)/);
+
+
+// Footer social links must include the user's Google Play profile on every page
+// that already renders the shared social icon row.
+for (const file of ["index.html","archive.html","article.html","articles.html","designs.html","gallery.html","projects-hub.html","projects.html"]) {
+  const page = read(file);
+  assert.match(page, /class="social-link social-google-play" href="https:\/\/my\.play\/Yuriissa"/, `${file} must link to the Google Play profile`);
+}
