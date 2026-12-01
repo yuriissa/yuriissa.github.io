@@ -101,6 +101,7 @@
       ".page-intro h1":"المشاريع والإبداعات",
       ".page-intro p":"استكشف مشاريعي الشخصية وتصميماتي ومقالاتي.",
       ".page-intro .page-home-link":"العودة إلى الرئيسية",
+      ".project-hub-content .page-home-link":"الرئيسية",
       ".project-category-grid .info-card:nth-child(1) h3":"مشاريعي الشخصية",
       ".project-category-grid .info-card:nth-child(1) p":"مجموعة من المشاريع الشخصية والأعمال الإبداعية.",
       ".project-category-grid .info-card:nth-child(1) a":"عرض المشاريع",
