@@ -199,6 +199,7 @@ document.addEventListener('click',event=>{const link=event.target.closest('.nav 
   prev.addEventListener('click',()=>{selectedMonth=shiftMonth(selectedMonth,-1);load();});
   next.addEventListener('click',()=>{selectedMonth=shiftMonth(selectedMonth,1);load();});
   window.addEventListener('yuriissa:languagechange',()=>{if(latestData)render(latestData);else load();});
+  window.addEventListener('yuriissa:tracking-ready',load,{once:true});
   load();
   window.setInterval(load,30000);
 })();
