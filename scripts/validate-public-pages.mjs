@@ -45,8 +45,8 @@ for (const file of pages) {
   for (const [href, label] of [
     ['href="/#home"', "Home"],
     ['href="/projects-hub.html#project-categories"', "Projects"],
-    [archiveHref, "Archive"],
     [galleryHref, "Gallery"],
+    ['href="/visitors.html"', "Visitors"],
     ['href="/#contact"', "Contact"]
   ]) {
     assert.ok(nav.includes(href), file + " " + label + " must use the expected destination");
@@ -55,7 +55,7 @@ for (const file of pages) {
 }
 
 const siteContent = read("content.js");
-assert.match(siteContent, /navigationTargets: \["#home", "projects-hub\.html#project-categories", "https:\/\/yuriissa\.github\.io\/archive\.html#archive-content", "https:\/\/yuriissa\.github\.io\/gallery\.html#gallery-content", "#contact"\]/, "central content must preserve full Archive and Gallery page destinations");
+assert.match(siteContent, /navigationTargets: \["#home", "projects-hub\.html#project-categories", "https:\/\/yuriissa\.github\.io\/gallery\.html#gallery-content", "visitors\.html", "#contact"\]/, "central content must use Visitors in place of Archive while retaining Gallery");
 assert.doesNotMatch(siteContent, /A personal world of ideas \.\.\.|Imagination Without Limits\./);
 assert.match(siteContent, /description: "A personal world of ideas<br>Imagination Without Limits",/);
 assert.match(contents["index.html"], /<p>A personal world of ideas<br>Imagination Without Limits<\/p>/);
@@ -67,13 +67,9 @@ assert.doesNotMatch(contents["index.html"], /id="archive"|id="gallery"/);
 
 for (const file of pages) {
   assert.match(contents[file], /name="yuriissa-api-base"/, file + " must keep the public API base");
-  const expectedArchiveLink = file === "index.html"
-    ? 'href="https://yuriissa.github.io/archive.html#archive-content"'
-    : 'href="/archive.html#archive-content"';
   const expectedGalleryLink = file === "index.html"
     ? 'href="https://yuriissa.github.io/gallery.html#gallery-content"'
     : 'href="/gallery.html#gallery-content"';
-  assert.ok(contents[file].includes(expectedArchiveLink), file + " must link directly to the Archive images");
   assert.ok(contents[file].includes(expectedGalleryLink), file + " must link directly to the Gallery images");
   for (const [, target] of contents[file].matchAll(/href="([^"#?]+\.html)(?:[?#][^"]*)?"/g)) {
     if (target.startsWith("https://yuriissa.github.io/")) {
@@ -88,6 +84,8 @@ for (const file of pages) {
 const language = read("language.js");
 assert.match(language, /path === "archive\.html"/);
 assert.match(language, /path === "gallery\.html"/);
+assert.match(language, /path === "visitors\.html"/);
+assert.match(language, /visitors: \{/);
 assert.match(language, /archive: \{/);
 assert.match(language, /gallery: \{/);
 
@@ -108,6 +106,12 @@ assert.ok(contents["projects-hub.html"].includes('id="project-categories"'), "Pr
 assert.ok(!contents["projects-hub.html"].includes('data-public-projects'), "Projects hub must not be a published-projects content host");
 
 // Homepage Archive and Gallery links must use explicit full URLs and a capturing navigation fallback.
-assert.match(contents["index.html"], /href="https:\/\/yuriissa\.github\.io\/archive\.html#archive-content" data-force-page-navigation/);
+assert.match(contents["index.html"], /href="\/archive\.html#archive-content"/, "Archive remains accessible from the homepage feature card");
 assert.match(contents["index.html"], /href="https:\/\/yuriissa\.github\.io\/gallery\.html#gallery-content" data-force-page-navigation/);
+assert.match(contents["index.html"], /href="\/visitors\.html" data-force-page-navigation/);
+const visitorsPage = read("visitors.html");
+assert.match(visitorsPage, /id="visitorChart"/);
+assert.match(visitorsPage, /id="onlineValue"/);
+assert.match(visitorsPage, /id="monthPrev"/);
+assert.match(visitorsPage, /href="\/visitors.html"/);
 assert.match(contents["index.html"], /addEventListener\('click',[\s\S]*?data-force-page-navigation[\s\S]*?window\.location\.assign\(link\.href\)/);
