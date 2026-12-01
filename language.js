@@ -1,8 +1,8 @@
 /* Yuri Issa bilingual text layer — preserves the original layout. */
 (function(){
   const path = location.pathname.split("/").pop() || "index.html";
-  const page = path === "about.html" ? "about" : path === "article.html" ? "article" : path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : "index";
-  const navArabic = ["الرئيسية","المشاريع","الأرشيف","المعرض","تواصل"];
+  const page = path === "about.html" ? "about" : path === "article.html" ? "article" : path === "projects-hub.html" ? "projectsHub" : path === "projects.html" ? "projects" : path === "designs.html" ? "designs" : path === "articles.html" ? "articles" : path === "archive.html" ? "archive" : path === "gallery.html" ? "gallery" : path === "visitors.html" ? "visitors" : "index";
+  const navArabic = ["الرئيسية","المشاريع","المعرض","الزوار","تواصل"];
   const translations = {
     about: {
       ".bio-head h1":{html:"Welcome to My World <span>YURI ISSA</span>"},
@@ -90,6 +90,24 @@
       ".contact-links .contact-link:nth-child(2)":"واتساب",
       ".contact-links .contact-link:nth-child(3)":"تيليغرام",
       ".contact-links .contact-link:nth-child(4)":"وي تشات"
+    },
+    visitors: {
+      ".visitors-kicker":"YURI ISSA · إحصاءات الزوار",
+      ".visitors-hero h1":{html:"إحصاءات <span>الزوار</span>"},
+      ".visitors-intro":"نظرة مباشرة على حركة الزوار في عالمي الرقمي.",
+      "#onlineLabel":"الموجودون الآن",
+      "#todayLabel":"زوار اليوم",
+      "#monthLabel":"زوار هذا الشهر",
+      "#viewsLabel":"مشاهدات هذا الشهر",
+      "#monthlyTitle":"سجل الزيارات الشهري",
+      "#emptyDaily":"لا توجد زيارات مسجلة لهذا الشهر بعد.",
+      "#visitorsTableHeading":"اليوم",
+      "#visitorsTableCount":"الزوار",
+      "#visitorsTableViews":"المشاهدات",
+      "#analyticsStatus":"جارٍ تحميل الإحصاءات الحقيقية…",
+      "#previousMonth":"الشهر السابق",
+      "#nextMonth":"الشهر التالي",
+      "#visitorsFooter":"جميع الأرقام تُعرض بصورة إجمالية مع احترام خصوصية الزوار."
     },
     article: {
       ".nav a:nth-child(1) .nav-label":"الرئيسية",
@@ -214,6 +232,7 @@
     if(toggle)toggle.setAttribute("aria-expanded","false");
     const menu=document.querySelector(".language-menu");
     if(menu)menu.hidden=true;
+    window.dispatchEvent(new CustomEvent("yuriissa:languagechange",{detail:{lang}}));
   }
   let saved="en";
   try{saved=localStorage.getItem("yuri-issa-language")||"en";}catch(e){}
@@ -237,4 +256,41 @@
       }
     });
   }
+})();
+
+/* Privacy-conscious first-party visitor counter for the public site. */
+(() => {
+  const apiBase = document.querySelector('meta[name="yuriissa-api-base"]')?.content;
+  if (!apiBase) return;
+  let visitorId = "";
+  try {
+    visitorId = localStorage.getItem("yuriissa-visitor-id") || "";
+    if (!/^[a-f0-9-]{16,64}$/i.test(visitorId)) {
+      visitorId = crypto.randomUUID();
+      localStorage.setItem("yuriissa-visitor-id", visitorId);
+    }
+  } catch (error) {
+    try {
+      visitorId = sessionStorage.getItem("yuriissa-visitor-id") || "";
+      if (!/^[a-f0-9-]{16,64}$/i.test(visitorId)) {
+        visitorId = crypto.randomUUID();
+        sessionStorage.setItem("yuriissa-visitor-id", visitorId);
+      }
+    } catch (storageError) { return; }
+  }
+  const send = (event, keepalive = false) => {
+    fetch(apiBase.replace(/\/$/, "") + "/api/public/analytics", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorId, event }),
+      keepalive,
+      credentials: "omit"
+    }).catch(() => {});
+  };
+  send("visit");
+  const heartbeat = window.setInterval(() => send("heartbeat"), 30000);
+  window.addEventListener("pagehide", () => {
+    window.clearInterval(heartbeat);
+    send("heartbeat", true);
+  }, { once: true });
 })();
