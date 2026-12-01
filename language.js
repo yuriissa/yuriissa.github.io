@@ -285,7 +285,9 @@
       body: JSON.stringify({ visitorId, event }),
       keepalive,
       credentials: "omit"
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => {
+      if (event === "visit") window.dispatchEvent(new Event("yuriissa:tracking-ready"));
+    });
   };
   send("visit");
   const heartbeat = window.setInterval(() => send("heartbeat"), 30000);
