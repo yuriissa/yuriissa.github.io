@@ -1133,3 +1133,42 @@ html[dir="rtl"] .bio-card:after{left:auto;right:-18px}
 .bio-language .lang{height:44px;padding:0 0 0 16px}
 html[dir="rtl"] .bio-language{right:auto;left:4%}
 html[dir="rtl"] .bio-language .lang{padding:0 16px 0 0}
+
+
+/* Homepage color refinements — text hierarchy and dark-blue action surfaces */
+.feature .num{color:#6df116!important}
+.feature h3{color:#ff7b1c!important}
+.feature p{color:#ffffff!important}
+
+#projects .info-card h3{color:#ff7b1c!important}
+#projects .info-card p{color:#ffffff!important}
+
+.hero-copy p{color:#ffffff!important}
+
+#contact .contact-link,
+#contact .contact-link-orange,
+#contact .contact-link-green{
+  background:#071426!important;
+  background-image:none!important;
+}
+#contact .contact-link:hover,
+#contact .contact-link-orange:hover,
+#contact .contact-link-green:hover{
+  background:#0b1c34!important;
+  background-image:none!important;
+}
+
+.hero .glow-btn{
+  background:#071426!important;
+  background-image:none!important;
+}
+.hero .glow-btn:hover{
+  background:#0b1c34!important;
+  background-image:none!important;
+}
+
+.site-header .nav a:not(.active),
+.site-header .nav a:not(.active):hover,
+.site-header .lang{
+  color:#ffffff!important;
+}
