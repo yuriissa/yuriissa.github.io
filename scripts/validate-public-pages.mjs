@@ -132,3 +132,9 @@ assert.match(visitorsPage, /id="visitorCountryList"/);
 assert.match(visitorsMap, /@svg-maps\/world/);
 assert.match(visitorsMap, /yuriissa:analytics-data/);
 assert.match(visitorsMap, /data-country/);
+
+const visitorCardStyles = read("style.css");
+assert.match(visitorCardStyles, /\.visitor-stat-card\{[\s\S]*?--visitor-card-neon:linear-gradient\(125deg,#ff7b1c 0%,#6df116 100%\)/, "visitor cards must share the orange/green neon frame");
+assert.match(visitorCardStyles, /\.visitor-stat-card:before\{[\s\S]*?background:linear-gradient\(125deg,#ff7b1c 0%,#6df116 100%\)/, "each visitor card border must use both neon colors");
+assert.match(visitorCardStyles, /\.visitor-stat-icon\{[\s\S]*?linear-gradient\(125deg,#ff7b1c 0%,#6df116 100%\) border-box/, "visitor card icons must use the matching dual-color frame");
+assert.doesNotMatch(visitorCardStyles, /\.visitor-stat-card:nth-child\(4\)\{--visitor-card-neon:linear-gradient\(135deg,#a8d9ff/, "visitor cards must not retain the blue-only frame");
