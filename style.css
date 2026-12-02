@@ -1266,3 +1266,30 @@ html[dir="rtl"] .bio-language .lang{padding:0 16px 0 0}
 .visitor-map-privacy{margin:15px 0 0;color:#8794a2;font-size:10px;line-height:1.8;text-align:center}
 @media(max-width:760px){.visitor-map-layout{grid-template-columns:1fr}.visitor-world-map{min-height:190px}.visitor-country-list{max-height:180px}}
 @media(max-width:520px){.visitor-map-section{padding:18px 13px}.visitor-map-heading{flex-direction:column}.visitor-map-heading h2{font-size:15px}.visitor-world-frame{padding:7px}.visitor-world-map{min-height:155px}.visitor-country-selected{padding:14px}}
+
+
+/* Visitors summary cards — alternating green/orange accents to match the site */
+.visitor-stat-card:nth-child(1),
+.visitor-stat-card:nth-child(3){
+  --visitor-card-neon:linear-gradient(135deg,#baff82,#6df116 48%,#268d09);
+  --visitor-card-glow:rgba(109,241,22,.25);
+  --visitor-card-accent:#6df116;
+  --visitor-card-accent-glow:rgba(109,241,22,.28);
+}
+.visitor-stat-card:nth-child(2),
+.visitor-stat-card:nth-child(4){
+  --visitor-card-neon:linear-gradient(135deg,#ffd09a,#ff8a24 48%,#a94308);
+  --visitor-card-glow:rgba(255,138,36,.25);
+  --visitor-card-accent:#ff8a24;
+  --visitor-card-accent-glow:rgba(255,138,36,.28);
+}
+.visitor-stat-icon{
+  border-color:color-mix(in srgb,var(--visitor-card-accent) 48%,transparent);
+  color:var(--visitor-card-accent);
+  background:color-mix(in srgb,var(--visitor-card-accent) 7%,transparent);
+  box-shadow:0 0 13px var(--visitor-card-accent-glow);
+}
+.visitor-stat-value{
+  color:var(--visitor-card-accent);
+  text-shadow:0 0 13px var(--visitor-card-accent-glow);
+}
