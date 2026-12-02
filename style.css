@@ -1268,28 +1268,25 @@ html[dir="rtl"] .bio-language .lang{padding:0 16px 0 0}
 @media(max-width:520px){.visitor-map-section{padding:18px 13px}.visitor-map-heading{flex-direction:column}.visitor-map-heading h2{font-size:15px}.visitor-world-frame{padding:7px}.visitor-world-map{min-height:155px}.visitor-country-selected{padding:14px}}
 
 
-/* Visitors summary cards — alternating green/orange accents to match the site */
-.visitor-stat-card:nth-child(1),
-.visitor-stat-card:nth-child(3){
-  --visitor-card-neon:linear-gradient(135deg,#baff82,#6df116 48%,#268d09);
-  --visitor-card-glow:rgba(109,241,22,.25);
+/* Visitors summary cards — every card uses the site's shared orange/green neon frame */
+.visitor-stat-card{
+  --visitor-card-neon:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);
+  --visitor-card-glow:rgba(109,241,22,.18);
   --visitor-card-accent:#6df116;
   --visitor-card-accent-glow:rgba(109,241,22,.28);
+  box-shadow:0 0 13px rgba(255,123,28,.13),0 0 15px rgba(109,241,22,.14),inset 0 0 22px rgba(255,123,28,.025);
 }
-.visitor-stat-card:nth-child(2),
-.visitor-stat-card:nth-child(4){
-  --visitor-card-neon:linear-gradient(135deg,#ffd09a,#ff8a24 48%,#a94308);
-  --visitor-card-glow:rgba(255,138,36,.25);
-  --visitor-card-accent:#ff8a24;
-  --visitor-card-accent-glow:rgba(255,138,36,.28);
+.visitor-stat-card:before{
+  background:linear-gradient(125deg,#ff7b1c 0%,#6df116 100%);
+  filter:drop-shadow(0 0 5px rgba(255,123,28,.38)) drop-shadow(0 0 7px rgba(109,241,22,.25));
 }
 .visitor-stat-icon{
-  border-color:color-mix(in srgb,var(--visitor-card-accent) 48%,transparent);
-  color:var(--visitor-card-accent);
-  background:color-mix(in srgb,var(--visitor-card-accent) 7%,transparent);
-  box-shadow:0 0 13px var(--visitor-card-accent-glow);
+  border:1px solid transparent;
+  background:linear-gradient(145deg,#09121c,#05090e) padding-box,linear-gradient(125deg,#ff7b1c 0%,#6df116 100%) border-box;
+  color:#6df116;
+  box-shadow:0 0 13px rgba(255,123,28,.10),0 0 13px rgba(109,241,22,.12);
 }
 .visitor-stat-value{
-  color:var(--visitor-card-accent);
-  text-shadow:0 0 13px var(--visitor-card-accent-glow);
+  color:#6df116;
+  text-shadow:0 0 13px rgba(109,241,22,.28);
 }
