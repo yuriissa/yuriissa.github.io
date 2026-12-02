@@ -1191,10 +1191,7 @@ html[dir="rtl"] .bio-language .lang{padding:0 16px 0 0}
 .visitor-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 24px}
 .visitor-stat-card{position:relative;isolation:isolate;min-height:148px;padding:22px 18px;border:1px solid transparent;border-radius:14px;background:linear-gradient(145deg,#09121c,#05090e) padding-box;box-shadow:0 0 15px var(--visitor-card-glow),inset 0 0 22px rgba(255,123,28,.025);text-align:center}
 .visitor-stat-card:before{content:"";position:absolute;inset:0;padding:1.35px;border-radius:inherit;background:var(--visitor-card-neon);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;filter:drop-shadow(0 0 4px var(--visitor-card-glow)) drop-shadow(0 0 7px var(--visitor-card-glow))}
-.visitor-stat-card:nth-child(1){--visitor-card-neon:linear-gradient(135deg,#baff82,#6df116 48%,#268d09);--visitor-card-glow:rgba(109,241,22,.25)}
-.visitor-stat-card:nth-child(2){--visitor-card-neon:linear-gradient(135deg,#ffd09a,#ff8a24 48%,#a94308);--visitor-card-glow:rgba(255,138,36,.24)}
-.visitor-stat-card:nth-child(3){--visitor-card-neon:linear-gradient(135deg,#baff82,#6df116 48%,#268d09);--visitor-card-glow:rgba(109,241,22,.25)}
-.visitor-stat-card:nth-child(4){--visitor-card-neon:linear-gradient(135deg,#a8d9ff,#398cff 48%,#174b9c);--visitor-card-glow:rgba(57,140,255,.25)}
+/* Shared dual-color card accents are defined in the visitor summary override below. */
 .visitor-stat-icon{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;margin-bottom:8px;border:1px solid rgba(109,241,22,.4);border-radius:10px;color:#6df116;background:rgba(109,241,22,.06);box-shadow:0 0 13px rgba(109,241,22,.12)}
 .visitor-stat-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .visitor-stat-value{display:block;color:#6df116;font:900 30px/1.15 Montserrat,sans-serif;text-shadow:0 0 13px rgba(109,241,22,.24);font-variant-numeric:tabular-nums}
