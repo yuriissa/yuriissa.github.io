@@ -124,3 +124,11 @@ for (const file of ["index.html","archive.html","article.html","articles.html","
   const page = read(file);
   assert.match(page, /class="social-link social-google-play" href="https:\/\/my\.play\/Yuriissa"/, `${file} must link to the Google Play profile`);
 }
+
+const visitorsMap = read("visitors-map.js");
+assert.match(visitorsPage, /class="visitor-map-section"/);
+assert.match(visitorsPage, /id="visitorWorldMap"/);
+assert.match(visitorsPage, /id="visitorCountryList"/);
+assert.match(visitorsMap, /@svg-maps\/world/);
+assert.match(visitorsMap, /yuriissa:analytics-data/);
+assert.match(visitorsMap, /data-country/);

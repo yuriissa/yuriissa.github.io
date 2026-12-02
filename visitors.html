@@ -117,6 +117,12 @@
       <p class="visitor-empty" id="emptyDaily" hidden>No visits have been recorded for this month yet.</p>
       <p class="visitor-status" id="analyticsStatus" role="status" aria-live="polite">Loading real visitor statistics…</p>
     </section>
+    <section class="visitor-map-section" aria-labelledby="visitorMapTitle">
+      <div class="visitor-map-heading"><div><div class="visitor-map-kicker">GLOBAL REACH · COUNTRY INSIGHTS</div><h2 id="visitorMapTitle">VISITORS AROUND THE WORLD</h2><p id="visitorMapIntro">Explore the countries from which people visit YURI ISSA.</p></div><span class="visitor-map-period" id="visitorMapPeriod">THIS MONTH</span></div>
+      <div class="visitor-map-layout"><div class="visitor-world-frame"><div id="visitorWorldMap" class="visitor-world-map" role="group" aria-label="Interactive world map showing visitor countries"><p class="visitor-map-loading" id="visitorMapStatus">Loading world map…</p></div><div class="visitor-map-legend"><span><i class="legend-low"></i><span id="visitorLegendLow">Fewer visits</span></span><span><i class="legend-high"></i><span id="visitorLegendHigh">More visits</span></span></div></div>
+      <aside class="visitor-country-side"><div class="visitor-country-selected"><span class="visitor-country-overline" id="visitorCountryOverline">SELECT A COUNTRY</span><strong id="visitorCountryName">—</strong><div class="visitor-country-metrics"><div><span id="visitorCountryVisitorsLabel">VISITORS</span><b id="visitorCountryVisitors">—</b></div><div><span id="visitorCountryViewsLabel">PAGE VIEWS</span><b id="visitorCountryViews">—</b></div></div></div><div class="visitor-country-list-heading" id="visitorCountryListHeading">TOP COUNTRIES</div><ol class="visitor-country-list" id="visitorCountryList"><li class="visitor-country-list-empty">Country data will appear as new visits are recorded.</li></ol></aside></div>
+      <p class="visitor-map-privacy" id="visitorMapPrivacy">Country-level totals only. No individual locations, IP addresses, or personal identities are shown. Country statistics start collecting after this feature is enabled.</p>
+    </section>
     <p class="visitors-footer" id="visitorsFooter">Statistics are aggregated and do not display personal visitor information.</p>
   </div>
   <footer class="site-footer"><div><span class="footer-brand">YURI ISSA.</span> © 2026&nbsp; · &nbsp;All Rights Reserved</div></footer>
@@ -191,7 +197,7 @@ document.addEventListener('click',event=>{const link=event.target.closest('.nav 
       if(!response.ok) throw new Error('HTTP '+response.status);
       const data=await response.json();
       if(!data || !data.today || !data.month || !data.online || !Array.isArray(data.daily)) throw new Error('Invalid analytics response');
-      render(data);status.textContent='';
+      render(data);window.dispatchEvent(new CustomEvent('yuriissa:analytics-data',{detail:{month:selectedMonth,countries:Array.isArray(data.countries)?data.countries:[]}}));status.textContent='';
     } catch(error) {
       status.textContent=words().error;
     }
@@ -204,6 +210,7 @@ document.addEventListener('click',event=>{const link=event.target.closest('.nav 
   window.setInterval(load,30000);
 })();
 </script>
+<script type="module" src="visitors-map.js"></script>
 <script src="language.js"></script>
 </body>
 </html>

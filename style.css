@@ -1227,3 +1227,42 @@ html[dir="rtl"] .bio-language .lang{padding:0 16px 0 0}
 .visitors-page .site-footer{margin-top:30px}
 @media(max-width:900px){.visitor-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.visitors-page{padding:104px 5% 50px}.visitor-summary-grid{gap:10px}.visitor-stat-card{min-height:132px;padding:17px 10px}.visitor-stat-value{font-size:26px}.visitor-history{padding:18px 13px}.visitor-history-head{align-items:flex-start}.visitor-history-head h2{font-size:15px}.visitor-chart-row{grid-template-columns:38px minmax(0,1fr) 32px;gap:7px}}
+
+/* Visitors world map: isolated extension below existing statistics */
+.visitor-map-section{margin-top:26px;padding:25px;border:1px solid transparent;border-radius:16px;position:relative;isolation:isolate;background:linear-gradient(145deg,#09121c,#05090e) padding-box;box-shadow:0 0 18px rgba(255,123,28,.06),0 0 18px rgba(109,241,22,.05)}
+.visitor-map-section:before{content:"";position:absolute;inset:0;padding:1.2px;border-radius:inherit;background:linear-gradient(125deg,#ff7b1c,#6df116);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.visitor-map-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}
+.visitor-map-kicker{color:#6df116;font:800 10px/1.5 Montserrat,sans-serif;letter-spacing:1.8px}
+.visitor-map-heading h2{margin:7px 0;color:#ff8a24;font:800 17px/1.4 Montserrat,sans-serif}
+.visitor-map-heading p{margin:0;color:#dce4ec;font-size:12px;line-height:1.7}
+.visitor-map-period{padding:7px 11px;border:1px solid #183451;border-radius:8px;background:#071426;color:#6df116;font-size:10px;font-weight:800;white-space:nowrap}
+.visitor-map-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(220px,.8fr);gap:18px;align-items:stretch}
+.visitor-world-frame{min-width:0;padding:12px;border:1px solid #183451;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,rgba(24,52,81,.24),transparent 72%),#040a11}
+.visitor-world-map{min-height:260px;display:grid;place-items:center}
+.visitor-world-map svg{display:block;width:100%;height:auto;max-height:390px;overflow:visible}
+.visitor-world-map path{fill:#101923;stroke:#344557;stroke-width:1.05;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .18s ease,filter .18s ease}
+.visitor-world-map path:hover,.visitor-world-map path:focus-visible{fill:#ff8a24!important;filter:drop-shadow(0 0 4px rgba(255,138,36,.55));outline:none}
+.visitor-world-map path.is-selected{fill:#ff8a24!important;stroke:#ffd09a;stroke-width:1.5;filter:drop-shadow(0 0 5px rgba(255,138,36,.6))}
+.visitor-map-loading{color:#aeb9c6;font-size:12px;text-align:center;padding:35px}
+.visitor-map-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:8px;color:#aeb9c6;font-size:10px}
+.visitor-map-legend span{display:inline-flex;align-items:center;gap:7px}
+.visitor-map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend-low{background:#245637}.legend-high{background:#6df116;box-shadow:0 0 8px rgba(109,241,22,.55)}
+.visitor-country-side{min-width:0;display:flex;flex-direction:column;gap:14px}
+.visitor-country-selected{padding:17px;border:1px solid rgba(255,138,36,.48);border-radius:11px;background:linear-gradient(145deg,#111923,#070c12)}
+.visitor-country-overline{display:block;color:#ff8a24;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.visitor-country-selected>strong{display:block;margin:7px 0 15px;color:#fff;font:800 20px/1.25 Montserrat,sans-serif}
+.visitor-country-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.visitor-country-metrics div{padding:9px;border:1px solid #183451;border-radius:8px;background:#071426}
+.visitor-country-metrics span{display:block;color:#aeb9c6;font-size:9px;font-weight:700}
+.visitor-country-metrics b{display:block;margin-top:5px;color:#6df116;font:800 19px Montserrat,sans-serif}
+.visitor-country-list-heading{color:#6df116;font:800 11px Montserrat,sans-serif;letter-spacing:1px}
+.visitor-country-list{list-style:none;padding:0;margin:0;display:grid;gap:5px;max-height:210px;overflow:auto}
+.visitor-country-list li{margin:0}
+.visitor-country-choice{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 10px;border:1px solid #1b2b3b;border-radius:7px;background:#07111d;color:#e8edf3;font-size:11px;text-align:start;cursor:pointer}
+.visitor-country-choice b{color:#6df116;font-variant-numeric:tabular-nums}
+.visitor-country-choice:hover,.visitor-country-choice.is-selected{border-color:#ff8a24;background:#101b27}
+.visitor-country-list-empty{color:#aeb9c6;font-size:11px;line-height:1.8}
+.visitor-map-privacy{margin:15px 0 0;color:#8794a2;font-size:10px;line-height:1.8;text-align:center}
+@media(max-width:760px){.visitor-map-layout{grid-template-columns:1fr}.visitor-world-map{min-height:190px}.visitor-country-list{max-height:180px}}
+@media(max-width:520px){.visitor-map-section{padding:18px 13px}.visitor-map-heading{flex-direction:column}.visitor-map-heading h2{font-size:15px}.visitor-world-frame{padding:7px}.visitor-world-map{min-height:155px}.visitor-country-selected{padding:14px}}
