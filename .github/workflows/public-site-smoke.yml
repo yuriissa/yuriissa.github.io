@@ -22,6 +22,7 @@ jobs:
         run: |
           node --check language.js
           node --check public-content.js
+          node --check visitors-map.js
       - name: Validate page structure and navigation
         run: node scripts/validate-public-pages.mjs
 
