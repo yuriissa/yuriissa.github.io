@@ -107,7 +107,9 @@
       "#analyticsStatus":"جارٍ تحميل الإحصاءات الحقيقية…",
       "#previousMonth":"الشهر السابق",
       "#nextMonth":"الشهر التالي",
-      "#visitorsFooter":"جميع الأرقام تُعرض بصورة إجمالية مع احترام خصوصية الزوار."
+      "#visitorsFooter":"جميع الأرقام تُعرض بصورة إجمالية مع احترام خصوصية الزوار.",
+      "#visitorMapKicker":"انتشار عالمي · إحصاءات البلدان",
+      "#visitorMapTitle":"زوارنا حول العالم"
     },
     article: {
       ".nav a:nth-child(1) .nav-label":"الرئيسية",
