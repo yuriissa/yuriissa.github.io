@@ -197,21 +197,22 @@
         <svg viewBox="0 0 320 88" role="presentation" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="galleryBg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#172b39"/><stop offset=".58" stop-color="#925f43"/><stop offset="1" stop-color="#f1a04e"/></linearGradient>
-    <linearGradient id="galleryPeak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#31584e"/><stop offset="1" stop-color="#0d252b"/></linearGradient>
-    <linearGradient id="galleryValley" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffad51"/><stop offset=".5" stop-color="#62d99a"/><stop offset="1" stop-color="#a8ef68"/></linearGradient>
+    <linearGradient id="galleryFar" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#58766d"/><stop offset="1" stop-color="#274744"/></linearGradient>
+    <linearGradient id="galleryNear" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#31584e"/><stop offset="1" stop-color="#0d252b"/></linearGradient>
+    <linearGradient id="galleryWater" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#285b58"/><stop offset="1" stop-color="#102c31"/></linearGradient>
+    <linearGradient id="galleryReflection" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffad51" stop-opacity="0"/><stop offset=".5" stop-color="#ffad51" stop-opacity=".75"/><stop offset="1" stop-color="#a8ef68" stop-opacity="0"/></linearGradient>
   </defs>
   <rect width="320" height="88" fill="url(#galleryBg)"/>
-  <circle cx="250" cy="22" r="13" fill="#ffb75c"/>
   <circle cx="250" cy="22" r="22" fill="#ff9b42" opacity=".13"/>
-  <g transform="translate(0 35) scale(1 .60)">
-    <path d="M0 69 L48 27 L82 58 L132 14 L190 68 L235 34 L286 69 L320 48 V88 H0Z" fill="#456c68"/>
-    <path d="M84 56 L132 14 L169 59 L147 48 L132 32 L117 49Z" fill="#b9d69a"/>
-    <path d="M0 78 L53 49 L91 72 L150 43 L206 79 L263 51 L320 73 V88 H0Z" fill="url(#galleryPeak)"/>
-  </g>
-  <path d="M0 83 Q76 69 143 81 T320 78 V88 H0Z" fill="#102c31"/>
-  <path d="M145 88 Q166 75 188 77 Q213 79 234 88Z" fill="url(#galleryValley)" opacity=".9"/>
-  <path d="M28 70 L47 59 L64 70 M267 67 L284 56 L302 67" fill="none" stroke="#b8ff79" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-</svg>
+  <circle cx="250" cy="22" r="12" fill="#ffcf83"/>
+  <path d="M0 61 L35 35 L59 53 L104 18 L140 54 L176 31 L212 57 L249 27 L280 51 L303 34 L320 47 V88 H0Z" fill="url(#galleryFar)"/>
+  <path d="M88 37 L104 18 L123 40 L111 34 L104 27 L97 36Z M160 45 L176 31 L193 48 L180 42 L176 37 L170 45Z M233 43 L249 27 L266 45 L253 39 L249 34 L243 42Z" fill="#c4d9ae" opacity=".88"/>
+  <path d="M0 74 L52 49 L83 66 L133 35 L168 68 L210 44 L249 68 L287 46 L320 63 V88 H0Z" fill="url(#galleryNear)"/>
+  <path d="M116 46 L133 35 L151 52 L139 46 L133 41 L127 49Z M193 53 L210 44 L225 58 L214 53 L210 49 L204 56Z" fill="#a9c99e" opacity=".72"/>
+  <path d="M0 77 Q70 69 135 76 T255 74 T320 76 V88 H0Z" fill="url(#galleryWater)"/>
+  <path d="M113 80 Q160 74 207 80" fill="none" stroke="url(#galleryReflection)" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <path d="M137 85 Q174 81 218 85" fill="none" stroke="#8be58b" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+  <path d="M25 82 Q55 79 78 82 M246 81 Q271 78 298 81" fill="none" stroke="#79c7a1" stroke-width="1" stroke-linecap="round" opacity=".32"/></svg>
       </span>
       <div class="num">A VISUAL WORLD</div>
       <h3>GALLERY</h3>
