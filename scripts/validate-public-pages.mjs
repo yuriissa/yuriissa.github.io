@@ -125,6 +125,16 @@ for (const file of ["index.html","archive.html","article.html","articles.html","
   assert.match(page, /class="social-link social-google-play" href="https:\/\/my\.play\/Yuriissa"/, `${file} must link to the Google Play profile`);
 }
 
+// Homepage Gallery illustration must use continuous mountain silhouettes and a coherent lake foreground.
+const galleryCard = contents["index.html"].match(/<a class="feature green" href="\/gallery\.html#gallery-content">([\\s\\S]*?)<\/a>/);
+assert.ok(galleryCard, "Homepage Gallery card must remain present");
+assert.match(galleryCard[1], /id="galleryFar"/, "Gallery scene must include the far mountain range");
+assert.match(galleryCard[1], /id="galleryNear"/, "Gallery scene must include the foreground mountain range");
+assert.match(galleryCard[1], /id="galleryWater"/, "Gallery scene must include a coherent lake foreground");
+assert.match(galleryCard[1], /galleryReflection/, "Gallery lake must have a subtle reflection");
+assert.doesNotMatch(galleryCard[1], /M28 70 L47 59 L64 70|M267 67 L284 56 L302 67/, "Remove detached triangular side marks from the Gallery scene");
+assert.doesNotMatch(galleryCard[1], /galleryValley/, "Remove the unexplained colored patch from the old Gallery scene");
+
 const visitorsMap = read("visitors-map.js");
 assert.match(visitorsPage, /class="visitor-map-section"/);
 assert.match(visitorsPage, /id="visitorWorldMap"/);
