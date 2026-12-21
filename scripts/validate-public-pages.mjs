@@ -131,11 +131,11 @@ const galleryEnd = contents["index.html"].indexOf("</a>", galleryStart);
 const galleryCard = galleryStart >= 0 && galleryEnd >= 0 ? contents["index.html"].slice(galleryStart, galleryEnd) : "";
 assert.ok(galleryCard, "Homepage Gallery card must remain present");
 assert.match(galleryCard, /id="galleryFar"/, "Gallery scene must include the far mountain range");
-assert.match(galleryCard[1], /id="galleryNear"/, "Gallery scene must include the foreground mountain range");
-assert.match(galleryCard[1], /id="galleryWater"/, "Gallery scene must include a coherent lake foreground");
-assert.match(galleryCard[1], /galleryReflection/, "Gallery lake must have a subtle reflection");
-assert.doesNotMatch(galleryCard[1], /M28 70 L47 59 L64 70|M267 67 L284 56 L302 67/, "Remove detached triangular side marks from the Gallery scene");
-assert.doesNotMatch(galleryCard[1], /galleryValley/, "Remove the unexplained colored patch from the old Gallery scene");
+assert.match(galleryCard, /id="galleryNear"/, "Gallery scene must include the foreground mountain range");
+assert.match(galleryCard, /id="galleryWater"/, "Gallery scene must include a coherent lake foreground");
+assert.match(galleryCard, /galleryReflection/, "Gallery lake must have a subtle reflection");
+assert.doesNotMatch(galleryCard, /M28 70 L47 59 L64 70|M267 67 L284 56 L302 67/, "Remove detached triangular side marks from the Gallery scene");
+assert.doesNotMatch(galleryCard, /galleryValley/, "Remove the unexplained colored patch from the old Gallery scene");
 
 const visitorsMap = read("visitors-map.js");
 assert.match(visitorsPage, /class="visitor-map-section"/);
