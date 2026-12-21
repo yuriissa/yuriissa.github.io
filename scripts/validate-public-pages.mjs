@@ -126,9 +126,11 @@ for (const file of ["index.html","archive.html","article.html","articles.html","
 }
 
 // Homepage Gallery illustration must use continuous mountain silhouettes and a coherent lake foreground.
-const galleryCard = contents["index.html"].match(/<a class="feature green" href="\/gallery\.html#gallery-content">([\\s\\S]*?)<\/a>/);
+const galleryStart = contents["index.html"].indexOf('<a class="feature green" href="/gallery.html#gallery-content">');
+const galleryEnd = contents["index.html"].indexOf("</a>", galleryStart);
+const galleryCard = galleryStart >= 0 && galleryEnd >= 0 ? contents["index.html"].slice(galleryStart, galleryEnd) : "";
 assert.ok(galleryCard, "Homepage Gallery card must remain present");
-assert.match(galleryCard[1], /id="galleryFar"/, "Gallery scene must include the far mountain range");
+assert.match(galleryCard, /id="galleryFar"/, "Gallery scene must include the far mountain range");
 assert.match(galleryCard[1], /id="galleryNear"/, "Gallery scene must include the foreground mountain range");
 assert.match(galleryCard[1], /id="galleryWater"/, "Gallery scene must include a coherent lake foreground");
 assert.match(galleryCard[1], /galleryReflection/, "Gallery lake must have a subtle reflection");
