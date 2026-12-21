@@ -150,3 +150,8 @@ assert.match(visitorCardStyles, /\.visitor-stat-card\{[\s\S]*?--visitor-card-neo
 assert.match(visitorCardStyles, /\.visitor-stat-card:before\{[\s\S]*?background:linear-gradient\(125deg,#ff7b1c 0%,#6df116 100%\)/, "each visitor card border must use both neon colors");
 assert.match(visitorCardStyles, /\.visitor-stat-icon\{[\s\S]*?linear-gradient\(125deg,#ff7b1c 0%,#6df116 100%\) border-box/, "visitor card icons must use the matching dual-color frame");
 assert.doesNotMatch(visitorCardStyles, /\.visitor-stat-card:nth-child\([1-4]\)\{--visitor-card-neon:/, "visitor cards must not retain any alternating single-color frame definitions");
+
+
+// On narrow phones, keep the four homepage illustration windows at the SVG viewBox ratio.
+// This prevents preserveAspectRatio="xMidYMid slice" from cropping suns and shifting scene details.
+assert.match(read("style.css"), /@media\(max-width:480px\)\{[\s\S]*?\.feature-grid \.feature\{height:auto;min-height:188px\}[\s\S]*?\.feature-grid \.feature-visual\{height:auto;aspect-ratio:320 \/ 88\}[\s\S]*?\.feature-grid \.feature-visual svg\{height:100%;width:100%\}/);
