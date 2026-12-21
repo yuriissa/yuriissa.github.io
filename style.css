@@ -1287,3 +1287,11 @@ html[dir="rtl"] .bio-language .lang{padding:0 16px 0 0}
   color:#6df116;
   text-shadow:0 0 13px rgba(109,241,22,.28);
 }
+
+
+/* Homepage feature illustrations — mobile viewport alignment only */
+@media(max-width:480px){
+  .feature-grid .feature{height:auto;min-height:188px}
+  .feature-grid .feature-visual{height:auto;aspect-ratio:320 / 88}
+  .feature-grid .feature-visual svg{height:100%;width:100%}
+}
